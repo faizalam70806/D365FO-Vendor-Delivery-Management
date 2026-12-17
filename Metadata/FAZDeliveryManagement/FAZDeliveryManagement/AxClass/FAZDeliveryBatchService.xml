@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+    <Name>FAZDeliveryBatchService</Name>
+    <SourceCode>
+        <Declaration><![CDATA[
+public final class FAZDeliveryBatchService extends SysOperationServiceBase
+{
+}
+]]></Declaration>
+        <Methods>
+            <Method>
+                <Name>processLine</Name>
+                <Source><![CDATA[
+private int processLine(RefRecId _key, TransDate _asOf, FAZDeliveryPolicy _policy)
+{
+    try
+    {
+        FAZDeliveryService::evaluate(_key, _asOf, _policy);
+        return 0;
+    }
+    catch (Exception::Error)
+    {
+        error(strFmt("@FAZ:BatchFailed", _key));
+        return 1;
+    }
+}
+]]></Source>
+            </Method>
+            <Method>
+                <Name>runScan</Name>
+                <Source><![CDATA[
+[SysEntryPointAttribute(true)]
+public void runScan()
+{
+    PurchLine line;
+    PurchTable header;
+    FAZDeliveryCase delivery;
+    FAZDeliveryPolicy policy;
+    TransDate asOf = systemDateGet();
+    int failures;
+    select firstOnly policy where policy.PolicyId == 'DEFAULT';
+    if (!policy.RecId)
+    {
+        policy.initValue();
+    }
+    if (!FAZDeliveryRules::validThresholds(policy.MediumDays, policy.HighDays, policy.CriticalDays))
+    {
+        throw error("@FAZ:InvalidPolicy");
+    }
+
+    // Recheck active cases even when a receipt, cancellation or deletion removed the candidate.
+    while select RecId, SourceLine from delivery
+        where delivery.CaseStatus != FAZDeliveryStatus::Resolved
+           && delivery.CaseStatus != FAZDeliveryStatus::Closed
+    {
+        failures += this.processLine(delivery.SourceLine, asOf, policy);
+    }
+
+    while select RecId from line
+        where line.PurchStatus == PurchStatus::Backorder && line.RemainPurchPhysical > 0
+            && ((line.ConfirmedDlv != dateNull() && line.ConfirmedDlv < asOf)
+             || (line.ConfirmedDlv == dateNull() && line.DeliveryDate != dateNull() && line.DeliveryDate < asOf))
+        join PurchId from header where header.PurchId == line.PurchId && header.PurchaseType == PurchaseType::Purch
+        notexists join delivery where delivery.SourceLine == line.RecId
+            && delivery.CaseStatus != FAZDeliveryStatus::Resolved
+            && delivery.CaseStatus != FAZDeliveryStatus::Closed
+    {
+        failures += this.processLine(line.RecId, asOf, policy);
+    }
+    if (failures)
+    {
+        throw error(strFmt("@FAZ:BatchErrors", failures));
+    }
+}
+]]></Source>
+            </Method>
+        </Methods>
+    </SourceCode>
+</AxClass>

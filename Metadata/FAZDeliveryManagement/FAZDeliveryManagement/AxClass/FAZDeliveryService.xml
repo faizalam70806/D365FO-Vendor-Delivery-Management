@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+    <Name>FAZDeliveryService</Name>
+    <SourceCode>
+        <Declaration><![CDATA[
+public final class FAZDeliveryService
+{
+}
+]]></Declaration>
+        <Methods>
+            <Method>
+                <Name>recordEvent</Name>
+                <Source><![CDATA[
+private static void recordEvent(FAZDeliveryCase _case, FAZDeliveryNote _note)
+{
+    FAZDeliveryHistory history;
+    history.CaseRef = _case.RecId;
+    history.CaseStatus = _case.CaseStatus;
+    history.Severity = _case.Severity;
+    history.CaseOwner = _case.CaseOwner;
+    history.PromiseDate = _case.PromiseDate;
+    history.OpenQty = _case.OpenQty;
+    history.DueDate = _case.DueDate;
+    history.EventNote = _note;
+    history.insert();
+}
+]]></Source>
+            </Method>
+            <Method>
+                <Name>evaluate</Name>
+                <Source><![CDATA[
+public static void evaluate(RefRecId _lineId, TransDate _asOf, FAZDeliveryPolicy _policy)
+{
+    PurchLine line;
+    PurchTable header;
+    FAZDeliveryCase delivery;
+    FAZDeliveryNote note;
+    TransDate due;
+    int late;
+    boolean reopening;
+    FAZDeliverySeverity severity;
+    FAZDeliveryStatus previous;
+
+    // Every retry starts a fresh transaction and reads the current PO state.
+    try
+    {
+        ttsbegin;
+        select firstOnly forUpdate delivery where delivery.SourceLine == _lineId;
+        select firstOnly line where line.RecId == _lineId
+            exists join header where header.PurchId == line.PurchId
+                && header.PurchaseType == PurchaseType::Purch;
+        due = FAZDeliveryRules::dueDate(line.ConfirmedDlv, line.DeliveryDate);
+        late = FAZDeliveryRules::daysLate(due, _asOf, line.RemainPurchPhysical, line.PurchStatus);
+        reopening = !delivery.RecId || FAZDeliveryRules::inactive(delivery.CaseStatus);
+
+        if (!late)
+        {
+            if (!reopening)
+            {
+                delivery.CaseStatus = FAZDeliveryStatus::Resolved;
+                delivery.LastEvaluated = _asOf;
+                delivery.DaysLate = 0;
+                delivery.OpenQty = line.RemainPurchPhysical;
+                delivery.DueDate = due;
+                delivery.update();
+                FAZDeliveryService::recordEvent(delivery, "@FAZ:Cleared");
+            }
+        }
+        else
+        {
+            severity = FAZDeliveryRules::severity(late, _policy.MediumDays, _policy.HighDays, _policy.CriticalDays);
+            previous = delivery.CaseStatus;
+            if (reopening)
+            {
+                delivery.SourceLine = _lineId;
+                delivery.CaseStatus = FAZDeliveryStatus::New;
+                delivery.CaseOwner = '';
+                delivery.PromiseDate = dateNull();
+                note = "@FAZ:Detected";
+            }
+            if (FAZDeliveryRules::escalate(severity, delivery.PromiseDate, _asOf))
+            {
+                delivery.CaseStatus = FAZDeliveryStatus::Escalated;
+            }
+            if (!note && (previous != delivery.CaseStatus || severity != delivery.Severity
+                || delivery.DueDate != due || delivery.OpenQty != line.RemainPurchPhysical))
+            {
+                note = "@FAZ:Changed";
+            }
+            if (note || delivery.LastEvaluated != _asOf || delivery.Vendor != line.VendAccount
+                || delivery.ItemId != line.ItemId || delivery.Unit != line.PurchUnit
+                || delivery.LineNumber != line.LineNumber)
+            {
+                delivery.PurchId = line.PurchId;
+                delivery.LineNumber = line.LineNumber;
+                delivery.Vendor = line.VendAccount;
+                delivery.ItemId = line.ItemId;
+                delivery.Unit = line.PurchUnit;
+                delivery.OpenQty = line.RemainPurchPhysical;
+                delivery.DueDate = due;
+                delivery.DaysLate = late;
+                delivery.Severity = severity;
+                delivery.LastEvaluated = _asOf;
+                if (delivery.RecId)
+                {
+                    delivery.update();
+                }
+                else
+                {
+                    delivery.insert();
+                }
+                if (note)
+                {
+                    FAZDeliveryService::recordEvent(delivery, note);
+                }
+            }
+        }
+        ttscommit;
+    }
+    catch (Exception::DuplicateKeyException)
+    {
+        if (appl.ttsLevel() || xSession::currentRetryCount() >= 3)
+        {
+            throw Exception::DuplicateKeyExceptionNotRecovered;
+        }
+        retry;
+    }
+    catch (Exception::UpdateConflict)
+    {
+        if (appl.ttsLevel() || xSession::currentRetryCount() >= 3)
+        {
+            throw Exception::UpdateConflictNotRecovered;
+        }
+        retry;
+    }
+}
+]]></Source>
+            </Method>
+            <Method>
+                <Name>followUp</Name>
+                <Source><![CDATA[
+public static void followUp(FAZDeliveryCase _snapshot, FAZDeliveryNote _note,
+    TransDate _promise, boolean _close)
+{
+    FAZDeliveryCase delivery;
+    ttsbegin;
+    select firstOnly forUpdate delivery where delivery.RecId == _snapshot.RecId;
+    if (!delivery.RecId || delivery.RecVersion != _snapshot.RecVersion)
+    {
+        throw error("@FAZ:Conflict");
+    }
+    if (!strLen(strLRTrim(_note)))
+    {
+        throw error("@FAZ:InvalidAction");
+    }
+    if (_close)
+    {
+        if (delivery.CaseStatus != FAZDeliveryStatus::Resolved)
+        {
+            throw error("@FAZ:InvalidAction");
+        }
+        delivery.CaseStatus = FAZDeliveryStatus::Closed;
+    }
+    else
+    {
+        if (FAZDeliveryRules::inactive(delivery.CaseStatus))
+        {
+            throw error("@FAZ:InvalidAction");
+        }
+        if (_promise && _promise < systemDateGet() && _promise != delivery.PromiseDate)
+        {
+            throw error("@FAZ:InvalidPromise");
+        }
+        if (delivery.CaseStatus != FAZDeliveryStatus::Escalated)
+        {
+            delivery.CaseStatus = delivery.CaseOwner || _promise
+                ? FAZDeliveryStatus::InFollowUp : FAZDeliveryStatus::Assigned;
+        }
+        delivery.CaseOwner = curUserId();
+        delivery.PromiseDate = _promise;
+    }
+    delivery.update();
+    FAZDeliveryService::recordEvent(delivery, _note);
+    ttscommit;
+}
+]]></Source>
+            </Method>
+        </Methods>
+    </SourceCode>
+</AxClass>

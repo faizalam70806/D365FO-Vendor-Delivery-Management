@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+    <Name>FAZDeliveryRules</Name>
+    <SourceCode>
+        <Declaration><![CDATA[
+public final class FAZDeliveryRules
+{
+}
+]]></Declaration>
+        <Methods>
+            <Method>
+                <Name>validThresholds</Name>
+                <Source><![CDATA[
+public static boolean validThresholds(int _medium, int _high, int _critical)
+{
+    return _medium > 0 && _medium < _high && _high < _critical;
+}
+]]></Source>
+            </Method>
+            <Method>
+                <Name>dueDate</Name>
+                <Source><![CDATA[
+public static TransDate dueDate(TransDate _confirmed, TransDate _requested)
+{
+    return _confirmed ? _confirmed : _requested;
+}
+]]></Source>
+            </Method>
+            <Method>
+                <Name>daysLate</Name>
+                <Source><![CDATA[
+public static int daysLate(TransDate _due, TransDate _asOf, PurchQty _remaining, PurchStatus _status)
+{
+    if (!_due || _due >= _asOf || _remaining <= 0 || _status != PurchStatus::Backorder)
+    {
+        return 0;
+    }
+    return _asOf - _due;
+}
+]]></Source>
+            </Method>
+            <Method>
+                <Name>severity</Name>
+                <Source><![CDATA[
+public static FAZDeliverySeverity severity(int _days, int _medium, int _high, int _critical)
+{
+    if (_days >= _critical)
+    {
+        return FAZDeliverySeverity::Critical;
+    }
+    if (_days >= _high)
+    {
+        return FAZDeliverySeverity::High;
+    }
+    return _days >= _medium ? FAZDeliverySeverity::Medium : FAZDeliverySeverity::Low;
+}
+]]></Source>
+            </Method>
+            <Method>
+                <Name>inactive</Name>
+                <Source><![CDATA[
+public static boolean inactive(FAZDeliveryStatus _status)
+{
+    return _status == FAZDeliveryStatus::Resolved || _status == FAZDeliveryStatus::Closed;
+}
+]]></Source>
+            </Method>
+            <Method>
+                <Name>escalate</Name>
+                <Source><![CDATA[
+public static boolean escalate(FAZDeliverySeverity _severity, TransDate _promise, TransDate _asOf)
+{
+    return _severity == FAZDeliverySeverity::Critical || (_promise != dateNull() && _promise < _asOf);
+}
+]]></Source>
+            </Method>
+        </Methods>
+    </SourceCode>
+</AxClass>

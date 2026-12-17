@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+    <Name>FAZDeliveryController</Name>
+    <SourceCode>
+        <Declaration><![CDATA[
+public final class FAZDeliveryController extends SysOperationServiceController
+{
+}
+]]></Declaration>
+        <Methods>
+            <Method>
+                <Name>new</Name>
+                <Source><![CDATA[
+protected void new()
+{
+    super(classStr(FAZDeliveryBatchService), methodStr(FAZDeliveryBatchService, runScan),
+        SysOperationExecutionMode::Synchronous);
+}
+]]></Source>
+            </Method>
+            <Method>
+                <Name>defaultCaption</Name>
+                <Source><![CDATA[
+public ClassDescription defaultCaption()
+{
+    return "@FAZ:Scan";
+}
+]]></Source>
+            </Method>
+            <Method>
+                <Name>main</Name>
+                <Source><![CDATA[
+public static void main(Args _args)
+{
+    FAZDeliveryController controller = new FAZDeliveryController();
+    controller.parmArgs(_args);
+    controller.startOperation();
+}
+]]></Source>
+            </Method>
+        </Methods>
+    </SourceCode>
+</AxClass>
