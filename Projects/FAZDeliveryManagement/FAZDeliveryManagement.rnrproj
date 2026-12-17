@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
+    <BuildTasksDirectory Condition="'$(BuildTasksDirectory)' == ''">$(MSBuildProgramFiles32)\MSBuild\Microsoft\Dynamics\AX</BuildTasksDirectory>
+    <Model>FAZDeliveryManagement</Model>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <OutputPath>bin</OutputPath>
+    <SchemaVersion>2.0</SchemaVersion>
+    <GenerateCrossReferences>True</GenerateCrossReferences>
+    <DBSyncInBuild>False</DBSyncInBuild>
+    <DeployOnline>False</DeployOnline>
+    <ProjectGuid>{315946ab-f06d-587c-a957-9a45f73fb810}</ProjectGuid>
+    <Name>FAZDeliveryManagement</Name>
+    <RootNamespace>FAZDeliveryManagement</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="AxClass\FAZDeliveryAction">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryAction</Name>
+      <Link>AxClass\FAZDeliveryAction</Link>
+    </Content>
+    <Content Include="AxClass\FAZDeliveryBatchService">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryBatchService</Name>
+      <Link>AxClass\FAZDeliveryBatchService</Link>
+    </Content>
+    <Content Include="AxClass\FAZDeliveryController">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryController</Name>
+      <Link>AxClass\FAZDeliveryController</Link>
+    </Content>
+    <Content Include="AxClass\FAZDeliveryReportContract">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryReportContract</Name>
+      <Link>AxClass\FAZDeliveryReportContract</Link>
+    </Content>
+    <Content Include="AxClass\FAZDeliveryReportDP">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryReportDP</Name>
+      <Link>AxClass\FAZDeliveryReportDP</Link>
+    </Content>
+    <Content Include="AxClass\FAZDeliveryRules">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryRules</Name>
+      <Link>AxClass\FAZDeliveryRules</Link>
+    </Content>
+    <Content Include="AxClass\FAZDeliveryService">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryService</Name>
+      <Link>AxClass\FAZDeliveryService</Link>
+    </Content>
+    <Content Include="AxDataEntityView\FAZDeliveryCaseEntity">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryCaseEntity</Name>
+      <Link>AxDataEntityView\FAZDeliveryCaseEntity</Link>
+    </Content>
+    <Content Include="AxEdt\FAZDeliveryNote">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryNote</Name>
+      <Link>AxEdt\FAZDeliveryNote</Link>
+    </Content>
+    <Content Include="AxEnum\FAZDeliverySeverity">
+      <SubType>Content</SubType>
+      <Name>FAZDeliverySeverity</Name>
+      <Link>AxEnum\FAZDeliverySeverity</Link>
+    </Content>
+    <Content Include="AxEnum\FAZDeliveryStatus">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryStatus</Name>
+      <Link>AxEnum\FAZDeliveryStatus</Link>
+    </Content>
+    <Content Include="AxForm\FAZDeliveryCase">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryCase</Name>
+      <Link>AxForm\FAZDeliveryCase</Link>
+    </Content>
+    <Content Include="AxForm\FAZDeliveryHistory">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryHistory</Name>
+      <Link>AxForm\FAZDeliveryHistory</Link>
+    </Content>
+    <Content Include="AxForm\FAZDeliveryPolicy">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryPolicy</Name>
+      <Link>AxForm\FAZDeliveryPolicy</Link>
+    </Content>
+    <Content Include="AxFormExtension\PurchTable.FAZDeliveryManagement">
+      <SubType>Content</SubType>
+      <Name>PurchTable.FAZDeliveryManagement</Name>
+      <Link>AxFormExtension\PurchTable.FAZDeliveryManagement</Link>
+    </Content>
+    <Content Include="AxLabelFile\FAZ_en-US">
+      <SubType>Content</SubType>
+      <Name>FAZ_en-US</Name>
+      <Link>AxLabelFile\FAZ_en-US</Link>
+    </Content>
+    <Content Include="AxMenuExtension\ProcurementAndSourcing.FAZDeliveryManagement">
+      <SubType>Content</SubType>
+      <Name>ProcurementAndSourcing.FAZDeliveryManagement</Name>
+      <Link>AxMenuExtension\ProcurementAndSourcing.FAZDeliveryManagement</Link>
+    </Content>
+    <Content Include="AxMenuItemAction\FAZDeliveryClose">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryClose</Name>
+      <Link>AxMenuItemAction\FAZDeliveryClose</Link>
+    </Content>
+    <Content Include="AxMenuItemAction\FAZDeliveryController">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryController</Name>
+      <Link>AxMenuItemAction\FAZDeliveryController</Link>
+    </Content>
+    <Content Include="AxMenuItemAction\FAZDeliveryFollow">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryFollow</Name>
+      <Link>AxMenuItemAction\FAZDeliveryFollow</Link>
+    </Content>
+    <Content Include="AxMenuItemDisplay\FAZDeliveryCase">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryCase</Name>
+      <Link>AxMenuItemDisplay\FAZDeliveryCase</Link>
+    </Content>
+    <Content Include="AxMenuItemDisplay\FAZDeliveryHistory">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryHistory</Name>
+      <Link>AxMenuItemDisplay\FAZDeliveryHistory</Link>
+    </Content>
+    <Content Include="AxMenuItemDisplay\FAZDeliveryPolicy">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryPolicy</Name>
+      <Link>AxMenuItemDisplay\FAZDeliveryPolicy</Link>
+    </Content>
+    <Content Include="AxMenuItemOutput\FAZDeliveryReport">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryReport</Name>
+      <Link>AxMenuItemOutput\FAZDeliveryReport</Link>
+    </Content>
+    <Content Include="AxReport\FAZDeliveryReport">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryReport</Name>
+      <Link>AxReport\FAZDeliveryReport</Link>
+    </Content>
+    <Content Include="AxSecurityDuty\FAZDeliveryOfficerDuty">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryOfficerDuty</Name>
+      <Link>AxSecurityDuty\FAZDeliveryOfficerDuty</Link>
+    </Content>
+    <Content Include="AxSecurityDuty\FAZDeliverySupervisorDuty">
+      <SubType>Content</SubType>
+      <Name>FAZDeliverySupervisorDuty</Name>
+      <Link>AxSecurityDuty\FAZDeliverySupervisorDuty</Link>
+    </Content>
+    <Content Include="AxSecurityPrivilege\FAZDeliveryExport">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryExport</Name>
+      <Link>AxSecurityPrivilege\FAZDeliveryExport</Link>
+    </Content>
+    <Content Include="AxSecurityPrivilege\FAZDeliveryOfficerPrivilege">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryOfficerPrivilege</Name>
+      <Link>AxSecurityPrivilege\FAZDeliveryOfficerPrivilege</Link>
+    </Content>
+    <Content Include="AxSecurityPrivilege\FAZDeliverySupervisorPrivilege">
+      <SubType>Content</SubType>
+      <Name>FAZDeliverySupervisorPrivilege</Name>
+      <Link>AxSecurityPrivilege\FAZDeliverySupervisorPrivilege</Link>
+    </Content>
+    <Content Include="AxSecurityRole\FAZDeliveryOfficer">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryOfficer</Name>
+      <Link>AxSecurityRole\FAZDeliveryOfficer</Link>
+    </Content>
+    <Content Include="AxSecurityRole\FAZDeliverySupervisor">
+      <SubType>Content</SubType>
+      <Name>FAZDeliverySupervisor</Name>
+      <Link>AxSecurityRole\FAZDeliverySupervisor</Link>
+    </Content>
+    <Content Include="AxTable\FAZDeliveryCase">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryCase</Name>
+      <Link>AxTable\FAZDeliveryCase</Link>
+    </Content>
+    <Content Include="AxTable\FAZDeliveryHistory">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryHistory</Name>
+      <Link>AxTable\FAZDeliveryHistory</Link>
+    </Content>
+    <Content Include="AxTable\FAZDeliveryPolicy">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryPolicy</Name>
+      <Link>AxTable\FAZDeliveryPolicy</Link>
+    </Content>
+    <Content Include="AxTable\FAZDeliveryReportTmp">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryReportTmp</Name>
+      <Link>AxTable\FAZDeliveryReportTmp</Link>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.Common.targets" />
+  <Import Project="$(BuildTasksDirectory)\Microsoft.Dynamics.Framework.Tools.BuildTasks.17.0.targets" />
+</Project>

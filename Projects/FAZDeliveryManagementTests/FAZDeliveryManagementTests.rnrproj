@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
+    <BuildTasksDirectory Condition="'$(BuildTasksDirectory)' == ''">$(MSBuildProgramFiles32)\MSBuild\Microsoft\Dynamics\AX</BuildTasksDirectory>
+    <Model>FAZDeliveryManagementTests</Model>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <OutputPath>bin</OutputPath>
+    <SchemaVersion>2.0</SchemaVersion>
+    <GenerateCrossReferences>True</GenerateCrossReferences>
+    <DBSyncInBuild>False</DBSyncInBuild>
+    <DeployOnline>False</DeployOnline>
+    <ProjectGuid>{bdedb5c6-3b66-52bf-940a-1a7b8bd71aeb}</ProjectGuid>
+    <Name>FAZDeliveryManagementTests</Name>
+    <RootNamespace>FAZDeliveryManagementTests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="AxClass\FAZDeliveryRulesTest">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryRulesTest</Name>
+      <Link>AxClass\FAZDeliveryRulesTest</Link>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.Common.targets" />
+  <Import Project="$(BuildTasksDirectory)\Microsoft.Dynamics.Framework.Tools.BuildTasks.17.0.targets" />
+</Project>

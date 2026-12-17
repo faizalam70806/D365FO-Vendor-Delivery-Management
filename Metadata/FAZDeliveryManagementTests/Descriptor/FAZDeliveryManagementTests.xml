@@ -7,7 +7,7 @@
     <Layer>14</Layer>
     <Locked>false</Locked>
     <ModelModule>FAZDeliveryManagementTests</ModelModule>
-    <ModuleReferences xmlns:a="http://schemas.microsoft.com/2003/10/Serialization/Arrays"><a:string>ApplicationCommon</a:string><a:string>ApplicationFoundation</a:string><a:string>ApplicationPlatform</a:string><a:string>ApplicationSuite</a:string><a:string>Directory</a:string><a:string>FAZDeliveryManagement</a:string><a:string>TestEssentials</a:string></ModuleReferences>
+    <ModuleReferences xmlns:a="http://schemas.microsoft.com/2003/10/Serialization/Arrays"><a:string>ApplicationCommon</a:string><a:string>ApplicationFoundation</a:string><a:string>ApplicationPlatform</a:string><a:string>ApplicationSuite</a:string><a:string>Directory</a:string><a:string>FAZDeliveryManagement</a:string></ModuleReferences>
     <Name>FAZDeliveryManagementTests</Name>
     <Publisher>Faiz Alam</Publisher>
     <SolutionId>00000000-0000-0000-0000-000000000000</SolutionId>

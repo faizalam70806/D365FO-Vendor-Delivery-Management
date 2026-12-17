@@ -4,11 +4,12 @@
     <Label>@FAZ:Export</Label>
     <DataEntityPermissions>
         <AxSecurityDataEntityPermission>
-            <Name>FAZDeliveryCaseEntity</Name>
             <Grant>
                 <Read>Allow</Read>
             </Grant>
-            <IntegrationMode>DataServices</IntegrationMode>
+            <Name>FAZDeliveryCaseEntity</Name>
+            <Fields/>
+            <Methods/>
         </AxSecurityDataEntityPermission>
     </DataEntityPermissions>
     <DirectAccessPermissions/>

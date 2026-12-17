@@ -143,6 +143,7 @@ public static void followUp(FAZDeliveryCase _snapshot, FAZDeliveryNote _note,
     TransDate _promise, boolean _close)
 {
     FAZDeliveryCase delivery;
+    MenuFunction closeAction = new MenuFunction(menuItemActionStr(FAZDeliveryClose), MenuItemType::Action);
     ttsbegin;
     select firstOnly forUpdate delivery where delivery.RecId == _snapshot.RecId;
     if (!delivery.RecId || delivery.RecVersion != _snapshot.RecVersion)
@@ -155,7 +156,8 @@ public static void followUp(FAZDeliveryCase _snapshot, FAZDeliveryNote _note,
     }
     if (_close)
     {
-        if (delivery.CaseStatus != FAZDeliveryStatus::Resolved)
+        if (!closeAction.checkAccessRights()
+            || delivery.CaseStatus != FAZDeliveryStatus::Resolved)
         {
             throw error("@FAZ:InvalidAction");
         }
