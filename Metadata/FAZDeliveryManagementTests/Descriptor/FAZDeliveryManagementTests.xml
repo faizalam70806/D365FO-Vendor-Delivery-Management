@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxModelInfo xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+    <Customization>Allow</Customization>
+    <Description>Vendor delivery exception management</Description>
+    <DisplayName>FAZDeliveryManagementTests</DisplayName>
+    <Id>978641522</Id>
+    <Layer>14</Layer>
+    <Locked>false</Locked>
+    <ModelModule>FAZDeliveryManagementTests</ModelModule>
+    <ModuleReferences xmlns:a="http://schemas.microsoft.com/2003/10/Serialization/Arrays"><a:string>ApplicationCommon</a:string><a:string>ApplicationFoundation</a:string><a:string>ApplicationPlatform</a:string><a:string>ApplicationSuite</a:string><a:string>Directory</a:string><a:string>FAZDeliveryManagement</a:string><a:string>TestEssentials</a:string></ModuleReferences>
+    <Name>FAZDeliveryManagementTests</Name>
+    <Publisher>Faiz Alam</Publisher>
+    <SolutionId>00000000-0000-0000-0000-000000000000</SolutionId>
+    <VersionBuild>0</VersionBuild>
+    <VersionMajor>0</VersionMajor>
+    <VersionMinor>1</VersionMinor>
+    <VersionRevision>0</VersionRevision>
+</AxModelInfo>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+    <Name>FAZDeliveryRulesTest</Name>
+    <SourceCode>
+        <Declaration><![CDATA[
+public final class FAZDeliveryRulesTest extends SysTestCase
+{
+}
+]]></Declaration>
+        <Methods>
+            <Method>
+                <Name>testConfirmedDateWins</Name>
+                <Source><![CDATA[
+[SysTestMethodAttribute]
+public void testConfirmedDateWins()
+{
+    TransDate today = mkDate(18, 12, 2026);
+    this.assertEquals(today + 1, FAZDeliveryRules::dueDate(today + 1, today - 15));
+    this.assertEquals(today - 15, FAZDeliveryRules::dueDate(dateNull(), today - 15));
+}
+]]></Source>
+            </Method>
+            <Method>
+                <Name>testOpenQuantityAndCutoff</Name>
+                <Source><![CDATA[
+[SysTestMethodAttribute]
+public void testOpenQuantityAndCutoff()
+{
+    TransDate today = mkDate(18, 12, 2026);
+    this.assertEquals(8, FAZDeliveryRules::daysLate(today - 8, today, 0.5, PurchStatus::Backorder));
+    this.assertEquals(0, FAZDeliveryRules::daysLate(today, today, 1, PurchStatus::Backorder));
+    this.assertEquals(0, FAZDeliveryRules::daysLate(dateNull(), today, 1, PurchStatus::Backorder));
+    this.assertEquals(0, FAZDeliveryRules::daysLate(today - 9, today, 0, PurchStatus::Backorder));
+    this.assertEquals(0, FAZDeliveryRules::daysLate(today - 9, today, 5, PurchStatus::Canceled));
+}
+]]></Source>
+            </Method>
+            <Method>
+                <Name>testSeverityBoundaries</Name>
+                <Source><![CDATA[
+[SysTestMethodAttribute]
+public void testSeverityBoundaries()
+{
+    this.assertEquals(FAZDeliverySeverity::Low, FAZDeliveryRules::severity(3, 4, 8, 15));
+    this.assertEquals(FAZDeliverySeverity::Medium, FAZDeliveryRules::severity(4, 4, 8, 15));
+    this.assertEquals(FAZDeliverySeverity::High, FAZDeliveryRules::severity(8, 4, 8, 15));
+    this.assertEquals(FAZDeliverySeverity::Critical, FAZDeliveryRules::severity(15, 4, 8, 15));
+}
+]]></Source>
+            </Method>
+            <Method>
+                <Name>testMissedPromise</Name>
+                <Source><![CDATA[
+[SysTestMethodAttribute]
+public void testMissedPromise()
+{
+    TransDate today = mkDate(18, 12, 2026);
+    this.assertTrue(FAZDeliveryRules::escalate(FAZDeliverySeverity::Low, today - 1, today));
+    this.assertFalse(FAZDeliveryRules::escalate(FAZDeliverySeverity::High, today, today));
+    this.assertTrue(FAZDeliveryRules::escalate(FAZDeliverySeverity::Critical, dateNull(), today));
+}
+]]></Source>
+            </Method>
+            <Method>
+                <Name>testPolicy</Name>
+                <Source><![CDATA[
+[SysTestMethodAttribute]
+public void testPolicy()
+{
+    this.assertFalse(FAZDeliveryRules::validThresholds(0, 8, 15));
+    this.assertFalse(FAZDeliveryRules::validThresholds(4, 4, 15));
+    this.assertTrue(FAZDeliveryRules::validThresholds(1, 2, 3));
+}
+]]></Source>
+            </Method>
+            <Method>
+                <Name>testClosedAndResolvedAreInactive</Name>
+                <Source><![CDATA[
+[SysTestMethodAttribute]
+public void testClosedAndResolvedAreInactive()
+{
+    this.assertTrue(FAZDeliveryRules::inactive(FAZDeliveryStatus::Closed));
+    this.assertTrue(FAZDeliveryRules::inactive(FAZDeliveryStatus::Resolved));
+    this.assertFalse(FAZDeliveryRules::inactive(FAZDeliveryStatus::Escalated));
+}
+]]></Source>
+            </Method>
+            <Method>
+                <Name>testResolutionClosureAndAudit</Name>
+                <Source><![CDATA[
+[SysTestMethodAttribute]
+public void testResolutionClosureAndAudit()
+{
+    FAZDeliveryCase delivery;
+    FAZDeliveryPolicy policy;
+    FAZDeliveryHistory history;
+    ttsbegin;
+    policy.initValue();
+    delivery.SourceLine = -123456789;
+    delivery.CaseStatus = FAZDeliveryStatus::New;
+    delivery.insert();
+    FAZDeliveryService::followUp(delivery, 'Supplier contacted', systemDateGet(), false);
+    delivery.reread();
+    this.assertEquals(FAZDeliveryStatus::InFollowUp, delivery.CaseStatus);
+    FAZDeliveryService::evaluate(delivery.SourceLine, systemDateGet(), policy);
+    delivery.reread();
+    this.assertEquals(FAZDeliveryStatus::Resolved, delivery.CaseStatus);
+    FAZDeliveryService::followUp(delivery, 'Reviewed missing source', dateNull(), true);
+    delivery.reread();
+    this.assertEquals(FAZDeliveryStatus::Closed, delivery.CaseStatus);
+    select count(RecId) from history where history.CaseRef == delivery.RecId;
+    this.assertEquals(3, any2Int(history.RecId));
+    ttsabort;
+}
+]]></Source>
+            </Method>
+        </Methods>
+    </SourceCode>
+</AxClass>
