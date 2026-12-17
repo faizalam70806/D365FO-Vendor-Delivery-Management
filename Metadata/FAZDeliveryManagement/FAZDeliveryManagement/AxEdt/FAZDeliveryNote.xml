@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" i:type="AxEdtString">
+    <Name>FAZDeliveryNote</Name>
+    <Label>@FAZ:FollowUpNote</Label>
+    <StringSize>500</StringSize>
+</AxEdt>

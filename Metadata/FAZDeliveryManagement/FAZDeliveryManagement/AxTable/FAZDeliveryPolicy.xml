@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxTable xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+    <Name>FAZDeliveryPolicy</Name>
+    <SourceCode>
+        <Declaration><![CDATA[
+public class FAZDeliveryPolicy extends common
+{
+}
+]]></Declaration>
+        <Methods>
+            <Method>
+                <Name>initValue</Name>
+                <Source><![CDATA[
+public void initValue()
+{
+    super();
+    this.PolicyId = 'DEFAULT';
+    this.MediumDays = 4;
+    this.HighDays = 8;
+    this.CriticalDays = 15;
+}
+]]></Source>
+            </Method>
+            <Method>
+                <Name>validateWrite</Name>
+                <Source><![CDATA[
+public boolean validateWrite()
+{
+    return super() && ((this.PolicyId == 'DEFAULT'
+        && FAZDeliveryRules::validThresholds(this.MediumDays, this.HighDays, this.CriticalDays))
+        || checkFailed("@FAZ:InvalidPolicy"));
+}
+]]></Source>
+            </Method>
+        </Methods>
+    </SourceCode>
+    <SubscriberAccessLevel>
+        <Read>Allow</Read>
+    </SubscriberAccessLevel>
+    <Label>@FAZ:FAZDeliveryPolicy</Label>
+    <CreatedBy>Yes</CreatedBy>
+    <CreatedDateTime>Yes</CreatedDateTime>
+    <DeleteActions/>
+    <FieldGroups>
+        <AxTableFieldGroup>
+            <Name>AutoReport</Name>
+            <Fields/>
+        </AxTableFieldGroup>
+        <AxTableFieldGroup>
+            <Name>AutoLookup</Name>
+            <Fields/>
+        </AxTableFieldGroup>
+        <AxTableFieldGroup>
+            <Name>AutoIdentification</Name>
+            <Fields/>
+        </AxTableFieldGroup>
+        <AxTableFieldGroup>
+            <Name>AutoSummary</Name>
+            <Fields/>
+        </AxTableFieldGroup>
+        <AxTableFieldGroup>
+            <Name>AutoBrowse</Name>
+            <Fields/>
+        </AxTableFieldGroup>
+    </FieldGroups>
+    <Fields>
+        <AxTableField i:type="AxTableFieldString">
+            <Name>PolicyId</Name>
+            <ExtendedDataType>Name</ExtendedDataType>
+            <Label>@FAZ:PolicyId</Label>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldInt">
+            <Name>MediumDays</Name>
+            <Label>@FAZ:MediumDays</Label>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldInt">
+            <Name>HighDays</Name>
+            <Label>@FAZ:HighDays</Label>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldInt">
+            <Name>CriticalDays</Name>
+            <Label>@FAZ:CriticalDays</Label>
+        </AxTableField>
+    </Fields>
+    <FullTextIndexes/>
+    <Indexes>
+        <AxTableIndex>
+            <Name>PolicyIdx</Name>
+            <AllowDuplicates>No</AllowDuplicates>
+            <Fields>
+                <AxTableIndexField>
+                    <DataField>PolicyId</DataField>
+                </AxTableIndexField>
+            </Fields>
+        </AxTableIndex>
+    </Indexes>
+    <Mappings/>
+    <Relations/>
+    <StateMachines/>
+</AxTable>

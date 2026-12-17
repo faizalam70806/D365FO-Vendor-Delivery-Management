@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxTable xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+    <Name>FAZDeliveryCase</Name>
+    <SourceCode>
+        <Declaration><![CDATA[
+public class FAZDeliveryCase extends common
+{
+}
+]]></Declaration>
+        <Methods/>
+    </SourceCode>
+    <SubscriberAccessLevel>
+        <Read>Allow</Read>
+    </SubscriberAccessLevel>
+    <Label>@FAZ:FAZDeliveryCase</Label>
+    <CreatedBy>Yes</CreatedBy>
+    <CreatedDateTime>Yes</CreatedDateTime>
+    <DeleteActions/>
+    <FieldGroups>
+        <AxTableFieldGroup>
+            <Name>AutoReport</Name>
+            <Fields/>
+        </AxTableFieldGroup>
+        <AxTableFieldGroup>
+            <Name>AutoLookup</Name>
+            <Fields/>
+        </AxTableFieldGroup>
+        <AxTableFieldGroup>
+            <Name>AutoIdentification</Name>
+            <Fields/>
+        </AxTableFieldGroup>
+        <AxTableFieldGroup>
+            <Name>AutoSummary</Name>
+            <Fields/>
+        </AxTableFieldGroup>
+        <AxTableFieldGroup>
+            <Name>AutoBrowse</Name>
+            <Fields/>
+        </AxTableFieldGroup>
+    </FieldGroups>
+    <Fields>
+        <AxTableField i:type="AxTableFieldInt64">
+            <Name>SourceLine</Name>
+            <ExtendedDataType>RefRecId</ExtendedDataType>
+            <Label>@FAZ:SourceLine</Label>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldString">
+            <Name>PurchId</Name>
+            <ExtendedDataType>PurchId</ExtendedDataType>
+            <Label>@FAZ:PurchId</Label>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldReal">
+            <Name>LineNumber</Name>
+            <ExtendedDataType>LineNum</ExtendedDataType>
+            <Label>@FAZ:LineNumber</Label>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldString">
+            <Name>Vendor</Name>
+            <ExtendedDataType>VendAccount</ExtendedDataType>
+            <Label>@FAZ:Vendor</Label>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldString">
+            <Name>ItemId</Name>
+            <ExtendedDataType>ItemId</ExtendedDataType>
+            <Label>@FAZ:ItemId</Label>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldReal">
+            <Name>OpenQty</Name>
+            <ExtendedDataType>PurchQty</ExtendedDataType>
+            <Label>@FAZ:OpenQty</Label>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldString">
+            <Name>Unit</Name>
+            <ExtendedDataType>UnitId</ExtendedDataType>
+            <Label>@FAZ:Unit</Label>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldDate">
+            <Name>DueDate</Name>
+            <ExtendedDataType>TransDate</ExtendedDataType>
+            <Label>@FAZ:DueDate</Label>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldInt">
+            <Name>DaysLate</Name>
+            <Label>@FAZ:DaysLate</Label>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldEnum">
+            <Name>Severity</Name>
+            <Label>@FAZ:Severity</Label>
+            <EnumType>FAZDeliverySeverity</EnumType>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldEnum">
+            <Name>CaseStatus</Name>
+            <Label>@FAZ:CaseStatus</Label>
+            <EnumType>FAZDeliveryStatus</EnumType>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldString">
+            <Name>CaseOwner</Name>
+            <ExtendedDataType>UserId</ExtendedDataType>
+            <Label>@FAZ:CaseOwner</Label>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldDate">
+            <Name>PromiseDate</Name>
+            <ExtendedDataType>TransDate</ExtendedDataType>
+            <Label>@FAZ:PromiseDate</Label>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldDate">
+            <Name>LastEvaluated</Name>
+            <ExtendedDataType>TransDate</ExtendedDataType>
+            <Label>@FAZ:LastEvaluated</Label>
+        </AxTableField>
+    </Fields>
+    <FullTextIndexes/>
+    <Indexes>
+        <AxTableIndex>
+            <Name>SourceIdx</Name>
+            <AllowDuplicates>No</AllowDuplicates>
+            <Fields>
+                <AxTableIndexField>
+                    <DataField>SourceLine</DataField>
+                </AxTableIndexField>
+            </Fields>
+        </AxTableIndex>
+    </Indexes>
+    <Mappings/>
+    <Relations>
+        <AxTableRelation>
+            <Name>PurchLine</Name>
+            <RelatedTable>PurchLine</RelatedTable>
+            <Constraints>
+                <AxTableRelationConstraint i:type="AxTableRelationConstraintField">
+                    <Name>SourceLine</Name>
+                    <Field>SourceLine</Field>
+                    <RelatedField>RecId</RelatedField>
+                </AxTableRelationConstraint>
+            </Constraints>
+        </AxTableRelation>
+    </Relations>
+    <StateMachines/>
+</AxTable>

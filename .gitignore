@@ -1,0 +1,17 @@
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.dll
+*.pdb
+*.bak
+*.log
+*.axmodel
+*.axpp
+*.pfx
+*.pem
+.env*
+__pycache__/
+*.pyc
+.DS_Store
