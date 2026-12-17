@@ -37,9 +37,9 @@ public boolean validateWrite()
     <SubscriberAccessLevel>
         <Read>Allow</Read>
     </SubscriberAccessLevel>
-    <Label>@FAZ:FAZDeliveryPolicy</Label>
     <CreatedBy>Yes</CreatedBy>
     <CreatedDateTime>Yes</CreatedDateTime>
+    <Label>@FAZ:FAZDeliveryPolicy</Label>
     <DeleteActions/>
     <FieldGroups>
         <AxTableFieldGroup>

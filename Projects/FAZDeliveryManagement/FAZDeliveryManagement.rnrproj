@@ -121,6 +121,11 @@
       <Name>FAZDeliveryCase</Name>
       <Link>AxMenuItemDisplay\FAZDeliveryCase</Link>
     </Content>
+    <Content Include="AxMenuItemDisplay\FAZDeliveryEscalations">
+      <SubType>Content</SubType>
+      <Name>FAZDeliveryEscalations</Name>
+      <Link>AxMenuItemDisplay\FAZDeliveryEscalations</Link>
+    </Content>
     <Content Include="AxMenuItemDisplay\FAZDeliveryHistory">
       <SubType>Content</SubType>
       <Name>FAZDeliveryHistory</Name>

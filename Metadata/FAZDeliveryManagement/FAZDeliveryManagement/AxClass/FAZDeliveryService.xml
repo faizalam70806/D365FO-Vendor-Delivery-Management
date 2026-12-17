@@ -80,6 +80,10 @@ public static void evaluate(RefRecId _lineId, TransDate _asOf, FAZDeliveryPolicy
             }
             if (FAZDeliveryRules::escalate(severity, delivery.PromiseDate, _asOf))
             {
+                if (delivery.CaseStatus != FAZDeliveryStatus::Escalated)
+                {
+                    note = severity == FAZDeliverySeverity::Critical ? "@FAZ:CriticalDelay" : "@FAZ:MissedPromise";
+                }
                 delivery.CaseStatus = FAZDeliveryStatus::Escalated;
             }
             if (!note && (previous != delivery.CaseStatus || severity != delivery.Severity
@@ -169,13 +173,13 @@ public static void followUp(FAZDeliveryCase _snapshot, FAZDeliveryNote _note,
         {
             throw error("@FAZ:InvalidAction");
         }
-        if (_promise && _promise < systemDateGet() && _promise != delivery.PromiseDate)
+        if (_promise != dateNull() && _promise < systemDateGet() && _promise != delivery.PromiseDate)
         {
             throw error("@FAZ:InvalidPromise");
         }
         if (delivery.CaseStatus != FAZDeliveryStatus::Escalated)
         {
-            delivery.CaseStatus = delivery.CaseOwner || _promise
+            delivery.CaseStatus = (delivery.CaseOwner != '' || _promise != dateNull())
                 ? FAZDeliveryStatus::InFollowUp : FAZDeliveryStatus::Assigned;
         }
         delivery.CaseOwner = curUserId();

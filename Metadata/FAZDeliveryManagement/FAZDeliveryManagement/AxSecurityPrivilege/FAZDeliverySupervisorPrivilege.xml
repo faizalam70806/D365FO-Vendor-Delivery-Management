@@ -6,6 +6,15 @@
     <DirectAccessPermissions/>
     <EntryPoints>
         <AxSecurityEntryPointReference>
+            <Name>FAZDeliveryEscalations</Name>
+            <Grant>
+                <Read>Allow</Read>
+            </Grant>
+            <ObjectName>FAZDeliveryEscalations</ObjectName>
+            <ObjectType>MenuItemDisplay</ObjectType>
+            <Forms/>
+        </AxSecurityEntryPointReference>
+        <AxSecurityEntryPointReference>
             <Name>FAZDeliveryPolicy</Name>
             <Grant>
                 <Read>Allow</Read>

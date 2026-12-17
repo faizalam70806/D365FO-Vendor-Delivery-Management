@@ -13,6 +13,10 @@
                         <MenuItemName>FAZDeliveryCase</MenuItemName>
                     </AxMenuElement>
                     <AxMenuElement i:type="AxMenuElementMenuItem">
+                        <Name>FAZDeliveryEscalations</Name>
+                        <MenuItemName>FAZDeliveryEscalations</MenuItemName>
+                    </AxMenuElement>
+                    <AxMenuElement i:type="AxMenuElementMenuItem">
                         <Name>FAZDeliveryPolicy</Name>
                         <MenuItemName>FAZDeliveryPolicy</MenuItemName>
                     </AxMenuElement>

@@ -12,9 +12,9 @@ public class FAZDeliveryCase extends common
     <SubscriberAccessLevel>
         <Read>Allow</Read>
     </SubscriberAccessLevel>
-    <Label>@FAZ:FAZDeliveryCase</Label>
     <CreatedBy>Yes</CreatedBy>
     <CreatedDateTime>Yes</CreatedDateTime>
+    <Label>@FAZ:FAZDeliveryCase</Label>
     <DeleteActions/>
     <FieldGroups>
         <AxTableFieldGroup>

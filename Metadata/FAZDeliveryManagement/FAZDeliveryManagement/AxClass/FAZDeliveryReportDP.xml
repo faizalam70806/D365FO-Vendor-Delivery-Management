@@ -31,7 +31,7 @@ public void processReport()
     VendAccount vendor = contract.parmVendor();
 
     while select delivery order by DaysLate desc
-        where (!vendor || delivery.Vendor == vendor)
+        where (vendor == '' || delivery.Vendor == vendor)
             && delivery.CaseStatus != FAZDeliveryStatus::Resolved
             && delivery.CaseStatus != FAZDeliveryStatus::Closed
     {

@@ -22,7 +22,7 @@ public static boolean validThresholds(int _medium, int _high, int _critical)
                 <Source><![CDATA[
 public static TransDate dueDate(TransDate _confirmed, TransDate _requested)
 {
-    return _confirmed ? _confirmed : _requested;
+    return _confirmed != dateNull() ? _confirmed : _requested;
 }
 ]]></Source>
             </Method>
@@ -31,7 +31,7 @@ public static TransDate dueDate(TransDate _confirmed, TransDate _requested)
                 <Source><![CDATA[
 public static int daysLate(TransDate _due, TransDate _asOf, PurchQty _remaining, PurchStatus _status)
 {
-    if (!_due || _due >= _asOf || _remaining <= 0 || _status != PurchStatus::Backorder)
+    if (_due == dateNull() || _due >= _asOf || _remaining <= 0 || _status != PurchStatus::Backorder)
     {
         return 0;
     }

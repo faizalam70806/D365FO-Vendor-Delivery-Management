@@ -19,6 +19,13 @@ public void init()
 {
     PurchTable header;
     super();
+    if (element.args().menuItemName() == menuItemDisplayStr(FAZDeliveryEscalations))
+    {
+        QueryBuildRange statusRange = FAZDeliveryCase_ds.queryBuildDataSource().addRange(fieldNum(FAZDeliveryCase, CaseStatus));
+        statusRange.value(queryValue(FAZDeliveryStatus::Escalated));
+        statusRange.status(RangeStatus::Locked);
+        FAZDeliveryCase_ds.queryBuildDataSource().addSortField(fieldNum(FAZDeliveryCase, DaysLate), SortOrder::Descending);
+    }
     if (element.args().dataset() == tableNum(PurchTable) && element.args().record())
     {
         header = element.args().record();
