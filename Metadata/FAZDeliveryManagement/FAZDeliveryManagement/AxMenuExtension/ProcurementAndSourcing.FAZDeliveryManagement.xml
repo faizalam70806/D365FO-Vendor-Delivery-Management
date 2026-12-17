@@ -21,6 +21,11 @@
                         <MenuItemName>FAZDeliveryController</MenuItemName>
                         <MenuItemType>Action</MenuItemType>
                     </AxMenuElement>
+                    <AxMenuElement i:type="AxMenuElementMenuItem">
+                        <Name>FAZDeliveryReport</Name>
+                        <MenuItemName>FAZDeliveryReport</MenuItemName>
+                        <MenuItemType>Output</MenuItemType>
+                    </AxMenuElement>
                 </Elements>
             </MenuElement>
         </AxMenuExtensionElement>

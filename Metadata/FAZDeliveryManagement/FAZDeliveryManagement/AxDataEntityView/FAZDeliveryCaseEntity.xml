@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxDataEntityView xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+    <Name>FAZDeliveryCaseEntity</Name>
+    <SourceCode>
+        <Declaration><![CDATA[
+public class FAZDeliveryCaseEntity extends common
+{
+}
+]]></Declaration>
+        <Methods/>
+    </SourceCode>
+    <Label>@FAZ:Worklist</Label>
+    <SubscriberAccessLevel>
+        <Read>Allow</Read>
+    </SubscriberAccessLevel>
+    
+
+    <EntityCategory>Transaction</EntityCategory>
+    <IsPublic>Yes</IsPublic>
+    <IsReadOnly>Yes</IsReadOnly>
+    
+
+    <PrimaryKey>EntityKey</PrimaryKey>
+    <PrimaryCompanyContext>DataAreaId</PrimaryCompanyContext>
+    
+
+    <PublicCollectionName>FAZDeliveryCases</PublicCollectionName>
+    <PublicEntityName>FAZDeliveryCase</PublicEntityName>
+    
+
+    <DeleteActions/>
+    <FieldGroups/>
+    <Fields>
+        <AxDataEntityViewField i:type="AxDataEntityViewMappedField">
+            <Name>SourceLine</Name>
+            <DataField>SourceLine</DataField>
+            <DataSource>FAZDeliveryCase</DataSource>
+        </AxDataEntityViewField>
+        <AxDataEntityViewField i:type="AxDataEntityViewMappedField">
+            <Name>PurchId</Name>
+            <DataField>PurchId</DataField>
+            <DataSource>FAZDeliveryCase</DataSource>
+        </AxDataEntityViewField>
+        <AxDataEntityViewField i:type="AxDataEntityViewMappedField">
+            <Name>LineNumber</Name>
+            <DataField>LineNumber</DataField>
+            <DataSource>FAZDeliveryCase</DataSource>
+        </AxDataEntityViewField>
+        <AxDataEntityViewField i:type="AxDataEntityViewMappedField">
+            <Name>Vendor</Name>
+            <DataField>Vendor</DataField>
+            <DataSource>FAZDeliveryCase</DataSource>
+        </AxDataEntityViewField>
+        <AxDataEntityViewField i:type="AxDataEntityViewMappedField">
+            <Name>ItemId</Name>
+            <DataField>ItemId</DataField>
+            <DataSource>FAZDeliveryCase</DataSource>
+        </AxDataEntityViewField>
+        <AxDataEntityViewField i:type="AxDataEntityViewMappedField">
+            <Name>OpenQty</Name>
+            <DataField>OpenQty</DataField>
+            <DataSource>FAZDeliveryCase</DataSource>
+        </AxDataEntityViewField>
+        <AxDataEntityViewField i:type="AxDataEntityViewMappedField">
+            <Name>Unit</Name>
+            <DataField>Unit</DataField>
+            <DataSource>FAZDeliveryCase</DataSource>
+        </AxDataEntityViewField>
+        <AxDataEntityViewField i:type="AxDataEntityViewMappedField">
+            <Name>DueDate</Name>
+            <DataField>DueDate</DataField>
+            <DataSource>FAZDeliveryCase</DataSource>
+        </AxDataEntityViewField>
+        <AxDataEntityViewField i:type="AxDataEntityViewMappedField">
+            <Name>DaysLate</Name>
+            <DataField>DaysLate</DataField>
+            <DataSource>FAZDeliveryCase</DataSource>
+        </AxDataEntityViewField>
+        <AxDataEntityViewField i:type="AxDataEntityViewMappedField">
+            <Name>Severity</Name>
+            <DataField>Severity</DataField>
+            <DataSource>FAZDeliveryCase</DataSource>
+        </AxDataEntityViewField>
+        <AxDataEntityViewField i:type="AxDataEntityViewMappedField">
+            <Name>CaseStatus</Name>
+            <DataField>CaseStatus</DataField>
+            <DataSource>FAZDeliveryCase</DataSource>
+        </AxDataEntityViewField>
+        <AxDataEntityViewField i:type="AxDataEntityViewMappedField">
+            <Name>PromiseDate</Name>
+            <DataField>PromiseDate</DataField>
+            <DataSource>FAZDeliveryCase</DataSource>
+        </AxDataEntityViewField>
+        <AxDataEntityViewField i:type="AxDataEntityViewMappedField">
+            <Name>LastEvaluated</Name>
+            <DataField>LastEvaluated</DataField>
+            <DataSource>FAZDeliveryCase</DataSource>
+        </AxDataEntityViewField>
+        <AxDataEntityViewField i:type="AxDataEntityViewMappedField">
+            <Name>DataAreaId</Name>
+            <DataField>DataAreaId</DataField>
+            <DataSource>FAZDeliveryCase</DataSource>
+        </AxDataEntityViewField>
+    </Fields>
+    
+
+    <Keys>
+        <AxDataEntityViewKey>
+            <Name>EntityKey</Name>
+            <Fields>
+                <AxDataEntityViewKeyField>
+                    <DataField>SourceLine</DataField>
+                </AxDataEntityViewKeyField>
+            </Fields>
+        </AxDataEntityViewKey>
+    </Keys>
+    
+
+    <Mappings/>
+    <Ranges/>
+    <Relations/>
+    <StateMachines/>
+    <ViewMetadata>
+        <Name>Metadata</Name>
+        
+
+        <SourceCode>
+            <Methods>
+                <Method>
+                    <Name>classDeclaration</Name>
+                    <Source><![CDATA[
+[Query]
+public class Metadata extends QueryRun
+{
+}
+]]></Source>
+                </Method>
+            </Methods>
+        </SourceCode>
+        <DataSources>
+            
+
+            <AxQuerySimpleRootDataSource>
+                <Name>FAZDeliveryCase</Name>
+                <DynamicFields>Yes</DynamicFields>
+                <IsReadOnly>Yes</IsReadOnly>
+                <Table>FAZDeliveryCase</Table>
+                <DataSources/>
+                <DerivedDataSources/>
+                <Fields/>
+                <Ranges/>
+                <GroupBy/>
+                <Having/>
+                <OrderBy/>
+            </AxQuerySimpleRootDataSource>
+            
+
+        </DataSources>
+    </ViewMetadata>
+</AxDataEntityView>

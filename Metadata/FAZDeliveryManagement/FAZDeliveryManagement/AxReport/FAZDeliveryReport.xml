@@ -1,0 +1,750 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxReport xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="Microsoft.Dynamics.AX.Metadata.V2">
+    <Name>FAZDeliveryReport</Name>
+    <DataMethods/>
+    <DataSets>
+        <AxReportDataSet xmlns="">
+            <Name>Cases</Name>
+            <DataSourceType>ReportDataProvider</DataSourceType>
+            <DynamicFilters>false</DynamicFilters>
+            <Query>SELECT * FROM FAZDeliveryReportDP.FAZDeliveryReportTmp</Query>
+            <FieldGroups/>
+            <Fields>
+                
+
+                <AxReportDataSetField>
+                    <Name>PurchId</Name>
+                    <Alias>FAZDeliveryReportTmp.1.PurchId</Alias>
+                    <Caption>@FAZ:PurchId</Caption>
+                    <DataType>System.String</DataType>
+                    <DisplayWidth>Auto</DisplayWidth>
+                    <UserDefined>false</UserDefined>
+                </AxReportDataSetField>
+                <AxReportDataSetField>
+                    <Name>LineNumber</Name>
+                    <Alias>FAZDeliveryReportTmp.1.LineNumber</Alias>
+                    <Caption>@FAZ:LineNumber</Caption>
+                    <DataType>System.Double</DataType>
+                    <DisplayWidth>Auto</DisplayWidth>
+                    <UserDefined>false</UserDefined>
+                </AxReportDataSetField>
+                <AxReportDataSetField>
+                    <Name>Vendor</Name>
+                    <Alias>FAZDeliveryReportTmp.1.Vendor</Alias>
+                    <Caption>@FAZ:Vendor</Caption>
+                    <DataType>System.String</DataType>
+                    <DisplayWidth>Auto</DisplayWidth>
+                    <UserDefined>false</UserDefined>
+                </AxReportDataSetField>
+                <AxReportDataSetField>
+                    <Name>OpenQty</Name>
+                    <Alias>FAZDeliveryReportTmp.1.OpenQty</Alias>
+                    <Caption>@FAZ:OpenQty</Caption>
+                    <DataType>System.Double</DataType>
+                    <DisplayWidth>Auto</DisplayWidth>
+                    <UserDefined>false</UserDefined>
+                </AxReportDataSetField>
+                <AxReportDataSetField>
+                    <Name>Unit</Name>
+                    <Alias>FAZDeliveryReportTmp.1.Unit</Alias>
+                    <Caption>@FAZ:Unit</Caption>
+                    <DataType>System.String</DataType>
+                    <DisplayWidth>Auto</DisplayWidth>
+                    <UserDefined>false</UserDefined>
+                </AxReportDataSetField>
+                <AxReportDataSetField>
+                    <Name>DaysLate</Name>
+                    <Alias>FAZDeliveryReportTmp.1.DaysLate</Alias>
+                    <Caption>@FAZ:DaysLate</Caption>
+                    <DataType>System.Int32</DataType>
+                    <DisplayWidth>Auto</DisplayWidth>
+                    <UserDefined>false</UserDefined>
+                </AxReportDataSetField>
+                <AxReportDataSetField>
+                    <Name>Risk</Name>
+                    <Alias>FAZDeliveryReportTmp.1.Risk</Alias>
+                    <Caption>@FAZ:Risk</Caption>
+                    <DataType>System.String</DataType>
+                    <DisplayWidth>Auto</DisplayWidth>
+                    <UserDefined>false</UserDefined>
+                </AxReportDataSetField>
+                
+
+            </Fields>
+            <Parameters>
+                <AxReportDataSetParameter>
+                    <Name>AX_PartitionKey</Name>
+                    <Alias>AX_PartitionKey</Alias>
+                    <DataType>System.String</DataType>
+                    <Parameter>AX_PartitionKey</Parameter>
+                </AxReportDataSetParameter>
+                <AxReportDataSetParameter>
+                    <Name>AX_CompanyName</Name>
+                    <Alias>AX_CompanyName</Alias>
+                    <DataType>System.String</DataType>
+                    <Parameter>AX_CompanyName</Parameter>
+                </AxReportDataSetParameter>
+                <AxReportDataSetParameter>
+                    <Name>AX_UserContext</Name>
+                    <Alias>AX_UserContext</Alias>
+                    <DataType>System.String</DataType>
+                    <Parameter>AX_UserContext</Parameter>
+                </AxReportDataSetParameter>
+                <AxReportDataSetParameter>
+                    <Name>AX_RenderingCulture</Name>
+                    <Alias>AX_RenderingCulture</Alias>
+                    <DataType>System.String</DataType>
+                    <Parameter>AX_RenderingCulture</Parameter>
+                </AxReportDataSetParameter>
+                <AxReportDataSetParameter>
+                    <Name>AX_ReportContext</Name>
+                    <Alias>AX_ReportContext</Alias>
+                    <DataType>System.String</DataType>
+                    <Parameter>AX_ReportContext</Parameter>
+                </AxReportDataSetParameter>
+                <AxReportDataSetParameter>
+                    <Name>Vendor</Name>
+                    <Alias>Vendor</Alias>
+                    <DataType>System.String</DataType>
+                    <Parameter>Vendor</Parameter>
+                </AxReportDataSetParameter>
+            </Parameters>
+        </AxReportDataSet>
+    </DataSets>
+    
+
+    <DefaultParameterGroup>
+        <Name xmlns="">Parameters</Name>
+        <ReportParameterBases xmlns="">
+            
+
+            <AxReportParameterBase i:type="AxReportParameter">
+                <Name>AX_PartitionKey</Name>
+                <AllowBlank>true</AllowBlank>
+                <Nullable>true</Nullable>
+                <UserVisibility>Hidden</UserVisibility>
+                <DefaultValue/>
+                <Values/>
+            </AxReportParameterBase>
+            <AxReportParameterBase i:type="AxReportParameter">
+                <Name>AX_CompanyName</Name>
+                <AllowBlank>true</AllowBlank>
+                <Nullable>true</Nullable>
+                <UserVisibility>Hidden</UserVisibility>
+                <DefaultValue/>
+                <Values/>
+            </AxReportParameterBase>
+            <AxReportParameterBase i:type="AxReportParameter">
+                <Name>AX_UserContext</Name>
+                <AllowBlank>true</AllowBlank>
+                <Nullable>true</Nullable>
+                <UserVisibility>Hidden</UserVisibility>
+                <DefaultValue/>
+                <Values/>
+            </AxReportParameterBase>
+            <AxReportParameterBase i:type="AxReportParameter">
+                <Name>AX_RenderingCulture</Name>
+                <AllowBlank>true</AllowBlank>
+                <Nullable>true</Nullable>
+                <UserVisibility>Hidden</UserVisibility>
+                <DefaultValue/>
+                <Values/>
+            </AxReportParameterBase>
+            <AxReportParameterBase i:type="AxReportParameter">
+                <Name>AX_ReportContext</Name>
+                <AllowBlank>true</AllowBlank>
+                <Nullable>true</Nullable>
+                <UserVisibility>Hidden</UserVisibility>
+                <DefaultValue/>
+                <Values/>
+            </AxReportParameterBase>
+            <AxReportParameterBase i:type="AxReportParameter">
+                <Name>Vendor</Name>
+                <AllowBlank>true</AllowBlank>
+                <Nullable>true</Nullable>
+                <UserVisibility>Visible</UserVisibility>
+                <DefaultValue/>
+                <Values/>
+            </AxReportParameterBase>
+            
+
+        </ReportParameterBases>
+    </DefaultParameterGroup>
+    <Designs>
+        <AxReportDesign xmlns="" i:type="AxReportPrecisionDesign">
+            <Name>Report</Name>
+            <Text>&lt;?xml version=&quot;1.0&quot; ?&gt;
+&lt;Report xmlns=&quot;http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition&quot; xmlns:rd=&quot;http://schemas.microsoft.com/SQLServer/reporting/reportdesigner&quot;&gt;
+  
+
+  &lt;DataSources&gt;
+    &lt;DataSource Name=&quot;AutoGen__ReportDataProvider&quot;&gt;
+      &lt;Transaction&gt;true&lt;/Transaction&gt;
+      &lt;ConnectionProperties&gt;
+        &lt;DataProvider&gt;AXREPORTDATAPROVIDER&lt;/DataProvider&gt;
+        &lt;ConnectString/&gt;
+        &lt;IntegratedSecurity&gt;true&lt;/IntegratedSecurity&gt;
+      &lt;/ConnectionProperties&gt;
+    &lt;/DataSource&gt;
+  &lt;/DataSources&gt;
+  
+
+  &lt;DataSets&gt;
+    &lt;DataSet Name=&quot;Cases&quot;&gt;
+      &lt;Query&gt;
+        &lt;DataSourceName&gt;AutoGen__ReportDataProvider&lt;/DataSourceName&gt;
+        &lt;QueryParameters&gt;
+          
+
+          &lt;QueryParameter Name=&quot;AX_PartitionKey&quot;&gt;
+            &lt;Value&gt;=Parameters!AX_PartitionKey.Value&lt;/Value&gt;
+          &lt;/QueryParameter&gt;
+          &lt;QueryParameter Name=&quot;AX_CompanyName&quot;&gt;
+            &lt;Value&gt;=Parameters!AX_CompanyName.Value&lt;/Value&gt;
+          &lt;/QueryParameter&gt;
+          &lt;QueryParameter Name=&quot;AX_UserContext&quot;&gt;
+            &lt;Value&gt;=Parameters!AX_UserContext.Value&lt;/Value&gt;
+          &lt;/QueryParameter&gt;
+          &lt;QueryParameter Name=&quot;AX_RenderingCulture&quot;&gt;
+            &lt;Value&gt;=Parameters!AX_RenderingCulture.Value&lt;/Value&gt;
+          &lt;/QueryParameter&gt;
+          &lt;QueryParameter Name=&quot;AX_ReportContext&quot;&gt;
+            &lt;Value&gt;=Parameters!AX_ReportContext.Value&lt;/Value&gt;
+          &lt;/QueryParameter&gt;
+          &lt;QueryParameter Name=&quot;Vendor&quot;&gt;
+            &lt;Value&gt;=Parameters!Vendor.Value&lt;/Value&gt;
+          &lt;/QueryParameter&gt;
+          
+
+        &lt;/QueryParameters&gt;
+        &lt;CommandText&gt;SELECT * FROM FAZDeliveryReportDP.FAZDeliveryReportTmp&lt;/CommandText&gt;
+      &lt;/Query&gt;
+      &lt;Fields&gt;
+        
+
+        &lt;Field Name=&quot;PurchId&quot;&gt;
+          &lt;DataField&gt;FAZDeliveryReportTmp.1.PurchId&lt;/DataField&gt;
+          &lt;rd:TypeName&gt;System.String&lt;/rd:TypeName&gt;
+        &lt;/Field&gt;
+        &lt;Field Name=&quot;LineNumber&quot;&gt;
+          &lt;DataField&gt;FAZDeliveryReportTmp.1.LineNumber&lt;/DataField&gt;
+          &lt;rd:TypeName&gt;System.Double&lt;/rd:TypeName&gt;
+        &lt;/Field&gt;
+        &lt;Field Name=&quot;Vendor&quot;&gt;
+          &lt;DataField&gt;FAZDeliveryReportTmp.1.Vendor&lt;/DataField&gt;
+          &lt;rd:TypeName&gt;System.String&lt;/rd:TypeName&gt;
+        &lt;/Field&gt;
+        &lt;Field Name=&quot;OpenQty&quot;&gt;
+          &lt;DataField&gt;FAZDeliveryReportTmp.1.OpenQty&lt;/DataField&gt;
+          &lt;rd:TypeName&gt;System.Double&lt;/rd:TypeName&gt;
+        &lt;/Field&gt;
+        &lt;Field Name=&quot;Unit&quot;&gt;
+          &lt;DataField&gt;FAZDeliveryReportTmp.1.Unit&lt;/DataField&gt;
+          &lt;rd:TypeName&gt;System.String&lt;/rd:TypeName&gt;
+        &lt;/Field&gt;
+        &lt;Field Name=&quot;DaysLate&quot;&gt;
+          &lt;DataField&gt;FAZDeliveryReportTmp.1.DaysLate&lt;/DataField&gt;
+          &lt;rd:TypeName&gt;System.Int32&lt;/rd:TypeName&gt;
+        &lt;/Field&gt;
+        &lt;Field Name=&quot;Risk&quot;&gt;
+          &lt;DataField&gt;FAZDeliveryReportTmp.1.Risk&lt;/DataField&gt;
+          &lt;rd:TypeName&gt;System.String&lt;/rd:TypeName&gt;
+        &lt;/Field&gt;
+        
+
+      &lt;/Fields&gt;
+    &lt;/DataSet&gt;
+  &lt;/DataSets&gt;
+  
+
+  &lt;ReportSections&gt;
+    &lt;ReportSection&gt;
+      &lt;Body&gt;
+        &lt;ReportItems&gt;
+          &lt;Tablix Name=&quot;DeliveryRows&quot;&gt;
+            
+
+            &lt;TablixBody&gt;
+              &lt;TablixColumns&gt;
+                &lt;TablixColumn&gt;
+                  &lt;Width&gt;1.05in&lt;/Width&gt;
+                &lt;/TablixColumn&gt;
+                &lt;TablixColumn&gt;
+                  &lt;Width&gt;1.05in&lt;/Width&gt;
+                &lt;/TablixColumn&gt;
+                &lt;TablixColumn&gt;
+                  &lt;Width&gt;1.05in&lt;/Width&gt;
+                &lt;/TablixColumn&gt;
+                &lt;TablixColumn&gt;
+                  &lt;Width&gt;1.05in&lt;/Width&gt;
+                &lt;/TablixColumn&gt;
+                &lt;TablixColumn&gt;
+                  &lt;Width&gt;1.05in&lt;/Width&gt;
+                &lt;/TablixColumn&gt;
+                &lt;TablixColumn&gt;
+                  &lt;Width&gt;1.05in&lt;/Width&gt;
+                &lt;/TablixColumn&gt;
+                &lt;TablixColumn&gt;
+                  &lt;Width&gt;1.05in&lt;/Width&gt;
+                &lt;/TablixColumn&gt;
+              &lt;/TablixColumns&gt;
+              &lt;TablixRows&gt;
+                &lt;TablixRow&gt;
+                  &lt;Height&gt;0.28in&lt;/Height&gt;
+                  &lt;TablixCells&gt;
+                    &lt;TablixCell&gt;
+                      &lt;CellContents&gt;
+                        &lt;Textbox Name=&quot;TitlePurchId&quot;&gt;
+                          &lt;CanGrow&gt;true&lt;/CanGrow&gt;
+                          &lt;Paragraphs&gt;
+                            &lt;Paragraph&gt;
+                              &lt;TextRuns&gt;
+                                &lt;TextRun&gt;
+                                  &lt;Value&gt;Purchase order&lt;/Value&gt;
+                                  &lt;Style&gt;
+                                    &lt;FontSize&gt;9pt&lt;/FontSize&gt;
+                                    &lt;FontWeight&gt;Bold&lt;/FontWeight&gt;
+                                    &lt;Color&gt;White&lt;/Color&gt;
+                                  &lt;/Style&gt;
+                                &lt;/TextRun&gt;
+                              &lt;/TextRuns&gt;
+                            &lt;/Paragraph&gt;
+                          &lt;/Paragraphs&gt;
+                          &lt;Style&gt;
+                            &lt;BackgroundColor&gt;#15415C&lt;/BackgroundColor&gt;
+                            &lt;PaddingLeft&gt;3pt&lt;/PaddingLeft&gt;
+                            &lt;PaddingTop&gt;3pt&lt;/PaddingTop&gt;
+                          &lt;/Style&gt;
+                        &lt;/Textbox&gt;
+                      &lt;/CellContents&gt;
+                    &lt;/TablixCell&gt;
+                    &lt;TablixCell&gt;
+                      &lt;CellContents&gt;
+                        &lt;Textbox Name=&quot;TitleLineNumber&quot;&gt;
+                          &lt;CanGrow&gt;true&lt;/CanGrow&gt;
+                          &lt;Paragraphs&gt;
+                            &lt;Paragraph&gt;
+                              &lt;TextRuns&gt;
+                                &lt;TextRun&gt;
+                                  &lt;Value&gt;Line&lt;/Value&gt;
+                                  &lt;Style&gt;
+                                    &lt;FontSize&gt;9pt&lt;/FontSize&gt;
+                                    &lt;FontWeight&gt;Bold&lt;/FontWeight&gt;
+                                    &lt;Color&gt;White&lt;/Color&gt;
+                                  &lt;/Style&gt;
+                                &lt;/TextRun&gt;
+                              &lt;/TextRuns&gt;
+                            &lt;/Paragraph&gt;
+                          &lt;/Paragraphs&gt;
+                          &lt;Style&gt;
+                            &lt;BackgroundColor&gt;#15415C&lt;/BackgroundColor&gt;
+                            &lt;PaddingLeft&gt;3pt&lt;/PaddingLeft&gt;
+                            &lt;PaddingTop&gt;3pt&lt;/PaddingTop&gt;
+                          &lt;/Style&gt;
+                        &lt;/Textbox&gt;
+                      &lt;/CellContents&gt;
+                    &lt;/TablixCell&gt;
+                    &lt;TablixCell&gt;
+                      &lt;CellContents&gt;
+                        &lt;Textbox Name=&quot;TitleVendor&quot;&gt;
+                          &lt;CanGrow&gt;true&lt;/CanGrow&gt;
+                          &lt;Paragraphs&gt;
+                            &lt;Paragraph&gt;
+                              &lt;TextRuns&gt;
+                                &lt;TextRun&gt;
+                                  &lt;Value&gt;Vendor&lt;/Value&gt;
+                                  &lt;Style&gt;
+                                    &lt;FontSize&gt;9pt&lt;/FontSize&gt;
+                                    &lt;FontWeight&gt;Bold&lt;/FontWeight&gt;
+                                    &lt;Color&gt;White&lt;/Color&gt;
+                                  &lt;/Style&gt;
+                                &lt;/TextRun&gt;
+                              &lt;/TextRuns&gt;
+                            &lt;/Paragraph&gt;
+                          &lt;/Paragraphs&gt;
+                          &lt;Style&gt;
+                            &lt;BackgroundColor&gt;#15415C&lt;/BackgroundColor&gt;
+                            &lt;PaddingLeft&gt;3pt&lt;/PaddingLeft&gt;
+                            &lt;PaddingTop&gt;3pt&lt;/PaddingTop&gt;
+                          &lt;/Style&gt;
+                        &lt;/Textbox&gt;
+                      &lt;/CellContents&gt;
+                    &lt;/TablixCell&gt;
+                    &lt;TablixCell&gt;
+                      &lt;CellContents&gt;
+                        &lt;Textbox Name=&quot;TitleOpenQty&quot;&gt;
+                          &lt;CanGrow&gt;true&lt;/CanGrow&gt;
+                          &lt;Paragraphs&gt;
+                            &lt;Paragraph&gt;
+                              &lt;TextRuns&gt;
+                                &lt;TextRun&gt;
+                                  &lt;Value&gt;Open qty&lt;/Value&gt;
+                                  &lt;Style&gt;
+                                    &lt;FontSize&gt;9pt&lt;/FontSize&gt;
+                                    &lt;FontWeight&gt;Bold&lt;/FontWeight&gt;
+                                    &lt;Color&gt;White&lt;/Color&gt;
+                                  &lt;/Style&gt;
+                                &lt;/TextRun&gt;
+                              &lt;/TextRuns&gt;
+                            &lt;/Paragraph&gt;
+                          &lt;/Paragraphs&gt;
+                          &lt;Style&gt;
+                            &lt;BackgroundColor&gt;#15415C&lt;/BackgroundColor&gt;
+                            &lt;PaddingLeft&gt;3pt&lt;/PaddingLeft&gt;
+                            &lt;PaddingTop&gt;3pt&lt;/PaddingTop&gt;
+                          &lt;/Style&gt;
+                        &lt;/Textbox&gt;
+                      &lt;/CellContents&gt;
+                    &lt;/TablixCell&gt;
+                    &lt;TablixCell&gt;
+                      &lt;CellContents&gt;
+                        &lt;Textbox Name=&quot;TitleUnit&quot;&gt;
+                          &lt;CanGrow&gt;true&lt;/CanGrow&gt;
+                          &lt;Paragraphs&gt;
+                            &lt;Paragraph&gt;
+                              &lt;TextRuns&gt;
+                                &lt;TextRun&gt;
+                                  &lt;Value&gt;Unit&lt;/Value&gt;
+                                  &lt;Style&gt;
+                                    &lt;FontSize&gt;9pt&lt;/FontSize&gt;
+                                    &lt;FontWeight&gt;Bold&lt;/FontWeight&gt;
+                                    &lt;Color&gt;White&lt;/Color&gt;
+                                  &lt;/Style&gt;
+                                &lt;/TextRun&gt;
+                              &lt;/TextRuns&gt;
+                            &lt;/Paragraph&gt;
+                          &lt;/Paragraphs&gt;
+                          &lt;Style&gt;
+                            &lt;BackgroundColor&gt;#15415C&lt;/BackgroundColor&gt;
+                            &lt;PaddingLeft&gt;3pt&lt;/PaddingLeft&gt;
+                            &lt;PaddingTop&gt;3pt&lt;/PaddingTop&gt;
+                          &lt;/Style&gt;
+                        &lt;/Textbox&gt;
+                      &lt;/CellContents&gt;
+                    &lt;/TablixCell&gt;
+                    &lt;TablixCell&gt;
+                      &lt;CellContents&gt;
+                        &lt;Textbox Name=&quot;TitleDaysLate&quot;&gt;
+                          &lt;CanGrow&gt;true&lt;/CanGrow&gt;
+                          &lt;Paragraphs&gt;
+                            &lt;Paragraph&gt;
+                              &lt;TextRuns&gt;
+                                &lt;TextRun&gt;
+                                  &lt;Value&gt;Days late&lt;/Value&gt;
+                                  &lt;Style&gt;
+                                    &lt;FontSize&gt;9pt&lt;/FontSize&gt;
+                                    &lt;FontWeight&gt;Bold&lt;/FontWeight&gt;
+                                    &lt;Color&gt;White&lt;/Color&gt;
+                                  &lt;/Style&gt;
+                                &lt;/TextRun&gt;
+                              &lt;/TextRuns&gt;
+                            &lt;/Paragraph&gt;
+                          &lt;/Paragraphs&gt;
+                          &lt;Style&gt;
+                            &lt;BackgroundColor&gt;#15415C&lt;/BackgroundColor&gt;
+                            &lt;PaddingLeft&gt;3pt&lt;/PaddingLeft&gt;
+                            &lt;PaddingTop&gt;3pt&lt;/PaddingTop&gt;
+                          &lt;/Style&gt;
+                        &lt;/Textbox&gt;
+                      &lt;/CellContents&gt;
+                    &lt;/TablixCell&gt;
+                    &lt;TablixCell&gt;
+                      &lt;CellContents&gt;
+                        &lt;Textbox Name=&quot;TitleRisk&quot;&gt;
+                          &lt;CanGrow&gt;true&lt;/CanGrow&gt;
+                          &lt;Paragraphs&gt;
+                            &lt;Paragraph&gt;
+                              &lt;TextRuns&gt;
+                                &lt;TextRun&gt;
+                                  &lt;Value&gt;Severity&lt;/Value&gt;
+                                  &lt;Style&gt;
+                                    &lt;FontSize&gt;9pt&lt;/FontSize&gt;
+                                    &lt;FontWeight&gt;Bold&lt;/FontWeight&gt;
+                                    &lt;Color&gt;White&lt;/Color&gt;
+                                  &lt;/Style&gt;
+                                &lt;/TextRun&gt;
+                              &lt;/TextRuns&gt;
+                            &lt;/Paragraph&gt;
+                          &lt;/Paragraphs&gt;
+                          &lt;Style&gt;
+                            &lt;BackgroundColor&gt;#15415C&lt;/BackgroundColor&gt;
+                            &lt;PaddingLeft&gt;3pt&lt;/PaddingLeft&gt;
+                            &lt;PaddingTop&gt;3pt&lt;/PaddingTop&gt;
+                          &lt;/Style&gt;
+                        &lt;/Textbox&gt;
+                      &lt;/CellContents&gt;
+                    &lt;/TablixCell&gt;
+                  &lt;/TablixCells&gt;
+                &lt;/TablixRow&gt;
+                &lt;TablixRow&gt;
+                  &lt;Height&gt;0.28in&lt;/Height&gt;
+                  &lt;TablixCells&gt;
+                    &lt;TablixCell&gt;
+                      &lt;CellContents&gt;
+                        &lt;Textbox Name=&quot;RowPurchId&quot;&gt;
+                          &lt;CanGrow&gt;true&lt;/CanGrow&gt;
+                          &lt;Paragraphs&gt;
+                            &lt;Paragraph&gt;
+                              &lt;TextRuns&gt;
+                                &lt;TextRun&gt;
+                                  &lt;Value&gt;=Fields!PurchId.Value&lt;/Value&gt;
+                                  &lt;Style&gt;
+                                    &lt;FontSize&gt;9pt&lt;/FontSize&gt;
+                                  &lt;/Style&gt;
+                                &lt;/TextRun&gt;
+                              &lt;/TextRuns&gt;
+                            &lt;/Paragraph&gt;
+                          &lt;/Paragraphs&gt;
+                          &lt;Style&gt;
+                            &lt;BackgroundColor&gt;#ECF4F6&lt;/BackgroundColor&gt;
+                            &lt;PaddingLeft&gt;3pt&lt;/PaddingLeft&gt;
+                            &lt;PaddingTop&gt;3pt&lt;/PaddingTop&gt;
+                          &lt;/Style&gt;
+                        &lt;/Textbox&gt;
+                      &lt;/CellContents&gt;
+                    &lt;/TablixCell&gt;
+                    &lt;TablixCell&gt;
+                      &lt;CellContents&gt;
+                        &lt;Textbox Name=&quot;RowLineNumber&quot;&gt;
+                          &lt;CanGrow&gt;true&lt;/CanGrow&gt;
+                          &lt;Paragraphs&gt;
+                            &lt;Paragraph&gt;
+                              &lt;TextRuns&gt;
+                                &lt;TextRun&gt;
+                                  &lt;Value&gt;=Fields!LineNumber.Value&lt;/Value&gt;
+                                  &lt;Style&gt;
+                                    &lt;FontSize&gt;9pt&lt;/FontSize&gt;
+                                  &lt;/Style&gt;
+                                &lt;/TextRun&gt;
+                              &lt;/TextRuns&gt;
+                            &lt;/Paragraph&gt;
+                          &lt;/Paragraphs&gt;
+                          &lt;Style&gt;
+                            &lt;BackgroundColor&gt;#ECF4F6&lt;/BackgroundColor&gt;
+                            &lt;PaddingLeft&gt;3pt&lt;/PaddingLeft&gt;
+                            &lt;PaddingTop&gt;3pt&lt;/PaddingTop&gt;
+                          &lt;/Style&gt;
+                        &lt;/Textbox&gt;
+                      &lt;/CellContents&gt;
+                    &lt;/TablixCell&gt;
+                    &lt;TablixCell&gt;
+                      &lt;CellContents&gt;
+                        &lt;Textbox Name=&quot;RowVendor&quot;&gt;
+                          &lt;CanGrow&gt;true&lt;/CanGrow&gt;
+                          &lt;Paragraphs&gt;
+                            &lt;Paragraph&gt;
+                              &lt;TextRuns&gt;
+                                &lt;TextRun&gt;
+                                  &lt;Value&gt;=Fields!Vendor.Value&lt;/Value&gt;
+                                  &lt;Style&gt;
+                                    &lt;FontSize&gt;9pt&lt;/FontSize&gt;
+                                  &lt;/Style&gt;
+                                &lt;/TextRun&gt;
+                              &lt;/TextRuns&gt;
+                            &lt;/Paragraph&gt;
+                          &lt;/Paragraphs&gt;
+                          &lt;Style&gt;
+                            &lt;BackgroundColor&gt;#ECF4F6&lt;/BackgroundColor&gt;
+                            &lt;PaddingLeft&gt;3pt&lt;/PaddingLeft&gt;
+                            &lt;PaddingTop&gt;3pt&lt;/PaddingTop&gt;
+                          &lt;/Style&gt;
+                        &lt;/Textbox&gt;
+                      &lt;/CellContents&gt;
+                    &lt;/TablixCell&gt;
+                    &lt;TablixCell&gt;
+                      &lt;CellContents&gt;
+                        &lt;Textbox Name=&quot;RowOpenQty&quot;&gt;
+                          &lt;CanGrow&gt;true&lt;/CanGrow&gt;
+                          &lt;Paragraphs&gt;
+                            &lt;Paragraph&gt;
+                              &lt;TextRuns&gt;
+                                &lt;TextRun&gt;
+                                  &lt;Value&gt;=Fields!OpenQty.Value&lt;/Value&gt;
+                                  &lt;Style&gt;
+                                    &lt;FontSize&gt;9pt&lt;/FontSize&gt;
+                                  &lt;/Style&gt;
+                                &lt;/TextRun&gt;
+                              &lt;/TextRuns&gt;
+                            &lt;/Paragraph&gt;
+                          &lt;/Paragraphs&gt;
+                          &lt;Style&gt;
+                            &lt;BackgroundColor&gt;#ECF4F6&lt;/BackgroundColor&gt;
+                            &lt;PaddingLeft&gt;3pt&lt;/PaddingLeft&gt;
+                            &lt;PaddingTop&gt;3pt&lt;/PaddingTop&gt;
+                          &lt;/Style&gt;
+                        &lt;/Textbox&gt;
+                      &lt;/CellContents&gt;
+                    &lt;/TablixCell&gt;
+                    &lt;TablixCell&gt;
+                      &lt;CellContents&gt;
+                        &lt;Textbox Name=&quot;RowUnit&quot;&gt;
+                          &lt;CanGrow&gt;true&lt;/CanGrow&gt;
+                          &lt;Paragraphs&gt;
+                            &lt;Paragraph&gt;
+                              &lt;TextRuns&gt;
+                                &lt;TextRun&gt;
+                                  &lt;Value&gt;=Fields!Unit.Value&lt;/Value&gt;
+                                  &lt;Style&gt;
+                                    &lt;FontSize&gt;9pt&lt;/FontSize&gt;
+                                  &lt;/Style&gt;
+                                &lt;/TextRun&gt;
+                              &lt;/TextRuns&gt;
+                            &lt;/Paragraph&gt;
+                          &lt;/Paragraphs&gt;
+                          &lt;Style&gt;
+                            &lt;BackgroundColor&gt;#ECF4F6&lt;/BackgroundColor&gt;
+                            &lt;PaddingLeft&gt;3pt&lt;/PaddingLeft&gt;
+                            &lt;PaddingTop&gt;3pt&lt;/PaddingTop&gt;
+                          &lt;/Style&gt;
+                        &lt;/Textbox&gt;
+                      &lt;/CellContents&gt;
+                    &lt;/TablixCell&gt;
+                    &lt;TablixCell&gt;
+                      &lt;CellContents&gt;
+                        &lt;Textbox Name=&quot;RowDaysLate&quot;&gt;
+                          &lt;CanGrow&gt;true&lt;/CanGrow&gt;
+                          &lt;Paragraphs&gt;
+                            &lt;Paragraph&gt;
+                              &lt;TextRuns&gt;
+                                &lt;TextRun&gt;
+                                  &lt;Value&gt;=Fields!DaysLate.Value&lt;/Value&gt;
+                                  &lt;Style&gt;
+                                    &lt;FontSize&gt;9pt&lt;/FontSize&gt;
+                                  &lt;/Style&gt;
+                                &lt;/TextRun&gt;
+                              &lt;/TextRuns&gt;
+                            &lt;/Paragraph&gt;
+                          &lt;/Paragraphs&gt;
+                          &lt;Style&gt;
+                            &lt;BackgroundColor&gt;#ECF4F6&lt;/BackgroundColor&gt;
+                            &lt;PaddingLeft&gt;3pt&lt;/PaddingLeft&gt;
+                            &lt;PaddingTop&gt;3pt&lt;/PaddingTop&gt;
+                          &lt;/Style&gt;
+                        &lt;/Textbox&gt;
+                      &lt;/CellContents&gt;
+                    &lt;/TablixCell&gt;
+                    &lt;TablixCell&gt;
+                      &lt;CellContents&gt;
+                        &lt;Textbox Name=&quot;RowRisk&quot;&gt;
+                          &lt;CanGrow&gt;true&lt;/CanGrow&gt;
+                          &lt;Paragraphs&gt;
+                            &lt;Paragraph&gt;
+                              &lt;TextRuns&gt;
+                                &lt;TextRun&gt;
+                                  &lt;Value&gt;=Fields!Risk.Value&lt;/Value&gt;
+                                  &lt;Style&gt;
+                                    &lt;FontSize&gt;9pt&lt;/FontSize&gt;
+                                  &lt;/Style&gt;
+                                &lt;/TextRun&gt;
+                              &lt;/TextRuns&gt;
+                            &lt;/Paragraph&gt;
+                          &lt;/Paragraphs&gt;
+                          &lt;Style&gt;
+                            &lt;BackgroundColor&gt;#ECF4F6&lt;/BackgroundColor&gt;
+                            &lt;PaddingLeft&gt;3pt&lt;/PaddingLeft&gt;
+                            &lt;PaddingTop&gt;3pt&lt;/PaddingTop&gt;
+                          &lt;/Style&gt;
+                        &lt;/Textbox&gt;
+                      &lt;/CellContents&gt;
+                    &lt;/TablixCell&gt;
+                  &lt;/TablixCells&gt;
+                &lt;/TablixRow&gt;
+              &lt;/TablixRows&gt;
+            &lt;/TablixBody&gt;
+            
+
+            &lt;TablixColumnHierarchy&gt;
+              &lt;TablixMembers&gt;
+                &lt;TablixMember/&gt;
+                &lt;TablixMember/&gt;
+                &lt;TablixMember/&gt;
+                &lt;TablixMember/&gt;
+                &lt;TablixMember/&gt;
+                &lt;TablixMember/&gt;
+                &lt;TablixMember/&gt;
+              &lt;/TablixMembers&gt;
+            &lt;/TablixColumnHierarchy&gt;
+            
+
+            &lt;TablixRowHierarchy&gt;
+              &lt;TablixMembers&gt;
+                &lt;TablixMember&gt;
+                  &lt;KeepWithGroup&gt;After&lt;/KeepWithGroup&gt;
+                  &lt;RepeatOnNewPage&gt;true&lt;/RepeatOnNewPage&gt;
+                &lt;/TablixMember&gt;
+                &lt;TablixMember&gt;
+                  &lt;Group Name=&quot;Details&quot;/&gt;
+                &lt;/TablixMember&gt;
+              &lt;/TablixMembers&gt;
+            &lt;/TablixRowHierarchy&gt;
+            
+
+            &lt;DataSetName&gt;Cases&lt;/DataSetName&gt;
+            &lt;Height&gt;0.56in&lt;/Height&gt;
+            &lt;Width&gt;7.35in&lt;/Width&gt;
+          &lt;/Tablix&gt;
+        &lt;/ReportItems&gt;
+        &lt;Height&gt;0.6in&lt;/Height&gt;
+      &lt;/Body&gt;
+      &lt;Width&gt;7.4in&lt;/Width&gt;
+      &lt;Page&gt;
+        &lt;PageHeight&gt;11in&lt;/PageHeight&gt;
+        &lt;PageWidth&gt;8.5in&lt;/PageWidth&gt;
+        &lt;LeftMargin&gt;0.5in&lt;/LeftMargin&gt;
+        &lt;RightMargin&gt;0.5in&lt;/RightMargin&gt;
+      &lt;/Page&gt;
+    &lt;/ReportSection&gt;
+  &lt;/ReportSections&gt;
+  
+
+  &lt;ReportParameters&gt;
+    &lt;ReportParameter Name=&quot;AX_PartitionKey&quot;&gt;
+      &lt;DataType&gt;String&lt;/DataType&gt;
+      &lt;Nullable&gt;true&lt;/Nullable&gt;
+      &lt;AllowBlank&gt;true&lt;/AllowBlank&gt;
+      &lt;Prompt&gt;AX_PartitionKey&lt;/Prompt&gt;
+      &lt;Hidden&gt;true&lt;/Hidden&gt;
+    &lt;/ReportParameter&gt;
+    &lt;ReportParameter Name=&quot;AX_CompanyName&quot;&gt;
+      &lt;DataType&gt;String&lt;/DataType&gt;
+      &lt;Nullable&gt;true&lt;/Nullable&gt;
+      &lt;AllowBlank&gt;true&lt;/AllowBlank&gt;
+      &lt;Prompt&gt;AX_CompanyName&lt;/Prompt&gt;
+      &lt;Hidden&gt;true&lt;/Hidden&gt;
+    &lt;/ReportParameter&gt;
+    &lt;ReportParameter Name=&quot;AX_UserContext&quot;&gt;
+      &lt;DataType&gt;String&lt;/DataType&gt;
+      &lt;Nullable&gt;true&lt;/Nullable&gt;
+      &lt;AllowBlank&gt;true&lt;/AllowBlank&gt;
+      &lt;Prompt&gt;AX_UserContext&lt;/Prompt&gt;
+      &lt;Hidden&gt;true&lt;/Hidden&gt;
+    &lt;/ReportParameter&gt;
+    &lt;ReportParameter Name=&quot;AX_RenderingCulture&quot;&gt;
+      &lt;DataType&gt;String&lt;/DataType&gt;
+      &lt;Nullable&gt;true&lt;/Nullable&gt;
+      &lt;AllowBlank&gt;true&lt;/AllowBlank&gt;
+      &lt;Prompt&gt;AX_RenderingCulture&lt;/Prompt&gt;
+      &lt;Hidden&gt;true&lt;/Hidden&gt;
+    &lt;/ReportParameter&gt;
+    &lt;ReportParameter Name=&quot;AX_ReportContext&quot;&gt;
+      &lt;DataType&gt;String&lt;/DataType&gt;
+      &lt;Nullable&gt;true&lt;/Nullable&gt;
+      &lt;AllowBlank&gt;true&lt;/AllowBlank&gt;
+      &lt;Prompt&gt;AX_ReportContext&lt;/Prompt&gt;
+      &lt;Hidden&gt;true&lt;/Hidden&gt;
+    &lt;/ReportParameter&gt;
+    &lt;ReportParameter Name=&quot;Vendor&quot;&gt;
+      &lt;DataType&gt;String&lt;/DataType&gt;
+      &lt;Nullable&gt;true&lt;/Nullable&gt;
+      &lt;AllowBlank&gt;true&lt;/AllowBlank&gt;
+      &lt;Prompt&gt;Vendor&lt;/Prompt&gt;
+      &lt;Hidden&gt;true&lt;/Hidden&gt;
+    &lt;/ReportParameter&gt;
+  &lt;/ReportParameters&gt;
+&lt;/Report&gt;
+</Text>
+            <DisableIndividualTransformation>false</DisableIndividualTransformation>
+        </AxReportDesign>
+    </Designs>
+    <EmbeddedImages/>
+</AxReport>

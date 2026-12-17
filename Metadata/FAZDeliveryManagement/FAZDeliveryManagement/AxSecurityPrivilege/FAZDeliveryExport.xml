@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxSecurityPrivilege xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+    <Name>FAZDeliveryExport</Name>
+    <Label>@FAZ:Export</Label>
+    <DataEntityPermissions>
+        <AxSecurityDataEntityPermission>
+            <Name>FAZDeliveryCaseEntity</Name>
+            <Grant>
+                <Read>Allow</Read>
+            </Grant>
+            <IntegrationMode>DataServices</IntegrationMode>
+        </AxSecurityDataEntityPermission>
+    </DataEntityPermissions>
+    <DirectAccessPermissions/>
+    <EntryPoints/>
+    <FormControlOverrides/>
+</AxSecurityPrivilege>

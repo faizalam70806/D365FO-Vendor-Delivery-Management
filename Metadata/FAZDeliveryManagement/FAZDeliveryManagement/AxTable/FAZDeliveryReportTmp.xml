@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxTable xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+    <Name>FAZDeliveryReportTmp</Name>
+    <SourceCode>
+        <Declaration><![CDATA[
+public class FAZDeliveryReportTmp extends common
+{
+}
+]]></Declaration>
+        <Methods/>
+    </SourceCode>
+    <SubscriberAccessLevel>
+        <Read>Allow</Read>
+    </SubscriberAccessLevel>
+    <Label>@FAZ:FAZDeliveryReportTmp</Label>
+    <TableType>TempDB</TableType>
+    <DeleteActions/>
+    <FieldGroups>
+        <AxTableFieldGroup>
+            <Name>AutoReport</Name>
+            <Fields/>
+        </AxTableFieldGroup>
+        <AxTableFieldGroup>
+            <Name>AutoLookup</Name>
+            <Fields/>
+        </AxTableFieldGroup>
+        <AxTableFieldGroup>
+            <Name>AutoIdentification</Name>
+            <Fields/>
+        </AxTableFieldGroup>
+        <AxTableFieldGroup>
+            <Name>AutoSummary</Name>
+            <Fields/>
+        </AxTableFieldGroup>
+        <AxTableFieldGroup>
+            <Name>AutoBrowse</Name>
+            <Fields/>
+        </AxTableFieldGroup>
+    </FieldGroups>
+    <Fields>
+        <AxTableField i:type="AxTableFieldString">
+            <Name>PurchId</Name>
+            <ExtendedDataType>PurchId</ExtendedDataType>
+            <Label>@FAZ:PurchId</Label>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldReal">
+            <Name>LineNumber</Name>
+            <ExtendedDataType>LineNum</ExtendedDataType>
+            <Label>@FAZ:LineNumber</Label>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldString">
+            <Name>Vendor</Name>
+            <ExtendedDataType>VendAccount</ExtendedDataType>
+            <Label>@FAZ:Vendor</Label>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldReal">
+            <Name>OpenQty</Name>
+            <ExtendedDataType>PurchQty</ExtendedDataType>
+            <Label>@FAZ:OpenQty</Label>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldString">
+            <Name>Unit</Name>
+            <ExtendedDataType>UnitId</ExtendedDataType>
+            <Label>@FAZ:Unit</Label>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldInt">
+            <Name>DaysLate</Name>
+            <Label>@FAZ:DaysLate</Label>
+        </AxTableField>
+        <AxTableField i:type="AxTableFieldString">
+            <Name>Risk</Name>
+            <ExtendedDataType>Name</ExtendedDataType>
+            <Label>@FAZ:Risk</Label>
+        </AxTableField>
+    </Fields>
+    <FullTextIndexes/>
+    <Indexes/>
+    <Mappings/>
+    <Relations/>
+    <StateMachines/>
+</AxTable>

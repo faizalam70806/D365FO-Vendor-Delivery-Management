@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+    <Name>FAZDeliveryReportDP</Name>
+    <SourceCode>
+        <Declaration><![CDATA[
+[SRSReportParameterAttribute(classStr(FAZDeliveryReportContract))]
+public final class FAZDeliveryReportDP extends SRSReportDataProviderBase
+{
+    FAZDeliveryReportTmp reportRow;
+}
+]]></Declaration>
+        <Methods>
+            <Method>
+                <Name>getExceptions</Name>
+                <Source><![CDATA[
+[SRSReportDataSetAttribute(tableStr(FAZDeliveryReportTmp))]
+public FAZDeliveryReportTmp getExceptions()
+{
+    select reportRow;
+    return reportRow;
+}
+]]></Source>
+            </Method>
+            <Method>
+                <Name>processReport</Name>
+                <Source><![CDATA[
+public void processReport()
+{
+    FAZDeliveryCase delivery;
+    FAZDeliveryReportContract contract = this.parmDataContract() as FAZDeliveryReportContract;
+    VendAccount vendor = contract.parmVendor();
+
+    while select delivery order by DaysLate desc
+        where (!vendor || delivery.Vendor == vendor)
+            && delivery.CaseStatus != FAZDeliveryStatus::Resolved
+            && delivery.CaseStatus != FAZDeliveryStatus::Closed
+    {
+        reportRow.clear();
+        reportRow.PurchId = delivery.PurchId;
+        reportRow.LineNumber = delivery.LineNumber;
+        reportRow.Vendor = delivery.Vendor;
+        reportRow.OpenQty = delivery.OpenQty;
+        reportRow.Unit = delivery.Unit;
+        reportRow.DaysLate = delivery.DaysLate;
+        reportRow.Risk = enum2Str(delivery.Severity);
+        reportRow.insert();
+    }
+}
+]]></Source>
+            </Method>
+        </Methods>
+    </SourceCode>
+</AxClass>

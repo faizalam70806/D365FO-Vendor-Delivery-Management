@@ -34,6 +34,15 @@
             <ObjectType>MenuItemAction</ObjectType>
             <Forms/>
         </AxSecurityEntryPointReference>
+        <AxSecurityEntryPointReference>
+            <Name>FAZDeliveryReport</Name>
+            <Grant>
+                <Read>Allow</Read>
+            </Grant>
+            <ObjectName>FAZDeliveryReport</ObjectName>
+            <ObjectType>MenuItemOutput</ObjectType>
+            <Forms/>
+        </AxSecurityEntryPointReference>
     </EntryPoints>
     <FormControlOverrides/>
 </AxSecurityPrivilege>

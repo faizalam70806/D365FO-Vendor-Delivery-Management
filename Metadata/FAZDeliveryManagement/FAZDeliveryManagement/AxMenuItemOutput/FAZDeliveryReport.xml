@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxMenuItemOutput xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+    <Name>FAZDeliveryReport</Name>
+    <Label>@FAZ:Report</Label>
+    <Object>FAZDeliveryReport</Object>
+    <ObjectType>SSRSReport</ObjectType>
+    <ReportDesign>Report</ReportDesign>
+</AxMenuItemOutput>

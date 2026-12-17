@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+    <Name>FAZDeliveryReportContract</Name>
+    <SourceCode>
+        <Declaration><![CDATA[
+[DataContractAttribute]
+public final class FAZDeliveryReportContract
+{
+    VendAccount vendor;
+}
+]]></Declaration>
+        <Methods>
+            <Method>
+                <Name>parmVendor</Name>
+                <Source><![CDATA[
+[DataMemberAttribute('Vendor'), SysOperationLabelAttribute(literalStr("@FAZ:Vendor"))]
+public VendAccount parmVendor(VendAccount _value = vendor)
+{
+    vendor = _value;
+    return vendor;
+}
+]]></Source>
+            </Method>
+        </Methods>
+    </SourceCode>
+</AxClass>
