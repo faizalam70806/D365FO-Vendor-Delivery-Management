@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxForm xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="Microsoft.Dynamics.AX.Metadata.V6">
+    <Name>FAZDeliveryHistory</Name>
+    <SourceCode>
+        <Methods xmlns="">
+            <Method>
+                <Name>classDeclaration</Name>
+                <Source><![CDATA[
+[Form]
+public class FAZDeliveryHistory extends FormRun
+{
+}
+]]></Source>
+            </Method>
+            <Method>
+                <Name>init</Name>
+                <Source><![CDATA[
+public void init()
+{
+    FAZDeliveryCase delivery;
+    super();
+    if (element.args().dataset() == tableNum(FAZDeliveryCase) && element.args().record())
+    {
+        delivery = element.args().record();
+        FAZDeliveryHistory_ds.queryBuildDataSource().addRange(fieldNum(FAZDeliveryHistory, CaseRef)).value(queryValue(delivery.RecId));
+    }
+    FAZDeliveryHistory_ds.queryBuildDataSource().addSortField(fieldNum(FAZDeliveryHistory, CreatedDateTime), SortOrder::Descending);
+}
+]]></Source>
+            </Method>
+        </Methods>
+        <DataSources xmlns=""/>
+        <DataControls xmlns=""/>
+        <Members xmlns=""/>
+    </SourceCode>
+    
+
+    <DataSources>
+        <AxFormDataSource xmlns="">
+            <Name>FAZDeliveryHistory</Name>
+            <Table>FAZDeliveryHistory</Table>
+            <Fields>
+                <AxFormDataSourceField>
+                    <DataField>CaseRef</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>CaseStatus</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>Severity</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>CaseOwner</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>PromiseDate</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>DueDate</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>OpenQty</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>EventNote</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>CreatedDateTime</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>CreatedBy</DataField>
+                </AxFormDataSourceField>
+            </Fields>
+            <ReferencedDataSources/>
+            <AllowCreate>No</AllowCreate>
+            <AllowDelete>No</AllowDelete>
+            <AllowEdit>No</AllowEdit>
+            <InsertIfEmpty>No</InsertIfEmpty>
+            <DataSourceLinks/>
+            <DerivedDataSources/>
+        </AxFormDataSource>
+    </DataSources>
+    
+
+    <Design>
+        <Caption xmlns="">@FAZ:History</Caption>
+        <Controls xmlns="">
+            <AxFormControl i:type="AxFormGridControl">
+                <Name>DeliveryGrid</Name>
+                <HeightMode>SizeToAvailable</HeightMode>
+                <Type>Grid</Type>
+                <FormControlExtension i:nil="true"/>
+                <Controls>
+                    <AxFormControl i:type="AxFormComboBoxControl">
+                        <Name>FAZDeliveryHistory_CaseStatus</Name>
+                        <Type>ComboBox</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>CaseStatus</DataField>
+                        <DataSource>FAZDeliveryHistory</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormComboBoxControl">
+                        <Name>FAZDeliveryHistory_Severity</Name>
+                        <Type>ComboBox</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>Severity</DataField>
+                        <DataSource>FAZDeliveryHistory</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormStringControl">
+                        <Name>FAZDeliveryHistory_CaseOwner</Name>
+                        <Type>String</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>CaseOwner</DataField>
+                        <DataSource>FAZDeliveryHistory</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormDateControl">
+                        <Name>FAZDeliveryHistory_PromiseDate</Name>
+                        <Type>Date</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>PromiseDate</DataField>
+                        <DataSource>FAZDeliveryHistory</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormDateControl">
+                        <Name>FAZDeliveryHistory_DueDate</Name>
+                        <Type>Date</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>DueDate</DataField>
+                        <DataSource>FAZDeliveryHistory</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormRealControl">
+                        <Name>FAZDeliveryHistory_OpenQty</Name>
+                        <Type>Real</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>OpenQty</DataField>
+                        <DataSource>FAZDeliveryHistory</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormStringControl">
+                        <Name>FAZDeliveryHistory_EventNote</Name>
+                        <Type>String</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>EventNote</DataField>
+                        <DataSource>FAZDeliveryHistory</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormUtcDateTimeControl">
+                        <Name>FAZDeliveryHistory_CreatedDateTime</Name>
+                        <Type>UtcDateTime</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>CreatedDateTime</DataField>
+                        <DataSource>FAZDeliveryHistory</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormStringControl">
+                        <Name>FAZDeliveryHistory_CreatedBy</Name>
+                        <Type>String</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>CreatedBy</DataField>
+                        <DataSource>FAZDeliveryHistory</DataSource>
+                    </AxFormControl>
+                </Controls>
+                <DataSource>FAZDeliveryHistory</DataSource>
+            </AxFormControl>
+        </Controls>
+    </Design>
+    <Parts/>
+</AxForm>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxMenuItemDisplay xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+    <Name>FAZDeliveryPolicy</Name>
+    <Label>@FAZ:Policy</Label>
+    <Object>FAZDeliveryPolicy</Object>
+    <ObjectType>Form</ObjectType>
+</AxMenuItemDisplay>

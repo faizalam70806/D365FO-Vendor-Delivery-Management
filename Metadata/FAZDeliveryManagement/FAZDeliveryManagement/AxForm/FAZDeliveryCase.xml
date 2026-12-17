@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxForm xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="Microsoft.Dynamics.AX.Metadata.V6">
+    <Name>FAZDeliveryCase</Name>
+    <SourceCode>
+        <Methods xmlns="">
+            <Method>
+                <Name>classDeclaration</Name>
+                <Source><![CDATA[
+[Form]
+public class FAZDeliveryCase extends FormRun
+{
+}
+]]></Source>
+            </Method>
+            <Method>
+                <Name>init</Name>
+                <Source><![CDATA[
+public void init()
+{
+    PurchTable header;
+    super();
+    if (element.args().dataset() == tableNum(PurchTable) && element.args().record())
+    {
+        header = element.args().record();
+        FAZDeliveryCase_ds.queryBuildDataSource().addRange(fieldNum(FAZDeliveryCase, PurchId)).value(queryValue(header.PurchId));
+    }
+}
+]]></Source>
+            </Method>
+        </Methods>
+        <DataSources xmlns=""/>
+        <DataControls xmlns=""/>
+        <Members xmlns=""/>
+    </SourceCode>
+    
+
+    <DataSources>
+        <AxFormDataSource xmlns="">
+            <Name>FAZDeliveryCase</Name>
+            <Table>FAZDeliveryCase</Table>
+            <Fields>
+                <AxFormDataSourceField>
+                    <DataField>SourceLine</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>PurchId</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>LineNumber</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>Vendor</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>ItemId</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>OpenQty</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>Unit</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>DueDate</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>DaysLate</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>Severity</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>CaseStatus</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>CaseOwner</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>PromiseDate</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>LastEvaluated</DataField>
+                </AxFormDataSourceField>
+            </Fields>
+            <ReferencedDataSources/>
+            <AllowCreate>No</AllowCreate>
+            <AllowDelete>No</AllowDelete>
+            <AllowEdit>No</AllowEdit>
+            <InsertIfEmpty>No</InsertIfEmpty>
+            <DataSourceLinks/>
+            <DerivedDataSources/>
+        </AxFormDataSource>
+    </DataSources>
+    
+
+    <Design>
+        <Caption xmlns="">@FAZ:Worklist</Caption>
+        <Controls xmlns="">
+            <AxFormControl i:type="AxFormActionPaneControl">
+                <Name>Actions</Name>
+                <Type>ActionPane</Type>
+                <FormControlExtension i:nil="true"/>
+                <Controls>
+                    <AxFormControl i:type="AxFormButtonGroupControl">
+                        <Name>DeliveryActions</Name>
+                        <Type>ButtonGroup</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <Controls>
+                            <AxFormControl i:type="AxFormMenuItemButtonControl">
+                                <Name>FAZDeliveryFollow</Name>
+                                <Type>MenuItemButton</Type>
+                                <FormControlExtension i:nil="true"/>
+                                <DataSource>FAZDeliveryCase</DataSource>
+                                <MenuItemName>FAZDeliveryFollow</MenuItemName>
+                                <MenuItemType>Action</MenuItemType>
+                            </AxFormControl>
+                            <AxFormControl i:type="AxFormMenuItemButtonControl">
+                                <Name>FAZDeliveryHistory</Name>
+                                <Type>MenuItemButton</Type>
+                                <FormControlExtension i:nil="true"/>
+                                <DataSource>FAZDeliveryCase</DataSource>
+                                <MenuItemName>FAZDeliveryHistory</MenuItemName>
+                                <MenuItemType>Display</MenuItemType>
+                            </AxFormControl>
+                            <AxFormControl i:type="AxFormMenuItemButtonControl">
+                                <Name>FAZDeliveryClose</Name>
+                                <Type>MenuItemButton</Type>
+                                <FormControlExtension i:nil="true"/>
+                                <DataSource>FAZDeliveryCase</DataSource>
+                                <MenuItemName>FAZDeliveryClose</MenuItemName>
+                                <MenuItemType>Action</MenuItemType>
+                            </AxFormControl>
+                        </Controls>
+                    </AxFormControl>
+                </Controls>
+            </AxFormControl>
+            <AxFormControl i:type="AxFormGridControl">
+                <Name>DeliveryGrid</Name>
+                <HeightMode>SizeToAvailable</HeightMode>
+                <Type>Grid</Type>
+                <FormControlExtension i:nil="true"/>
+                <Controls>
+                    <AxFormControl i:type="AxFormStringControl">
+                        <Name>FAZDeliveryCase_PurchId</Name>
+                        <Type>String</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>PurchId</DataField>
+                        <DataSource>FAZDeliveryCase</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormRealControl">
+                        <Name>FAZDeliveryCase_LineNumber</Name>
+                        <Type>Real</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>LineNumber</DataField>
+                        <DataSource>FAZDeliveryCase</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormStringControl">
+                        <Name>FAZDeliveryCase_Vendor</Name>
+                        <Type>String</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>Vendor</DataField>
+                        <DataSource>FAZDeliveryCase</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormStringControl">
+                        <Name>FAZDeliveryCase_ItemId</Name>
+                        <Type>String</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>ItemId</DataField>
+                        <DataSource>FAZDeliveryCase</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormRealControl">
+                        <Name>FAZDeliveryCase_OpenQty</Name>
+                        <Type>Real</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>OpenQty</DataField>
+                        <DataSource>FAZDeliveryCase</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormStringControl">
+                        <Name>FAZDeliveryCase_Unit</Name>
+                        <Type>String</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>Unit</DataField>
+                        <DataSource>FAZDeliveryCase</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormDateControl">
+                        <Name>FAZDeliveryCase_DueDate</Name>
+                        <Type>Date</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>DueDate</DataField>
+                        <DataSource>FAZDeliveryCase</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormIntegerControl">
+                        <Name>FAZDeliveryCase_DaysLate</Name>
+                        <Type>Integer</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>DaysLate</DataField>
+                        <DataSource>FAZDeliveryCase</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormComboBoxControl">
+                        <Name>FAZDeliveryCase_Severity</Name>
+                        <Type>ComboBox</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>Severity</DataField>
+                        <DataSource>FAZDeliveryCase</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormComboBoxControl">
+                        <Name>FAZDeliveryCase_CaseStatus</Name>
+                        <Type>ComboBox</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>CaseStatus</DataField>
+                        <DataSource>FAZDeliveryCase</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormStringControl">
+                        <Name>FAZDeliveryCase_CaseOwner</Name>
+                        <Type>String</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>CaseOwner</DataField>
+                        <DataSource>FAZDeliveryCase</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormDateControl">
+                        <Name>FAZDeliveryCase_PromiseDate</Name>
+                        <Type>Date</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>PromiseDate</DataField>
+                        <DataSource>FAZDeliveryCase</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormDateControl">
+                        <Name>FAZDeliveryCase_LastEvaluated</Name>
+                        <Type>Date</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>LastEvaluated</DataField>
+                        <DataSource>FAZDeliveryCase</DataSource>
+                    </AxFormControl>
+                </Controls>
+                <DataSource>FAZDeliveryCase</DataSource>
+            </AxFormControl>
+        </Controls>
+    </Design>
+    <Parts/>
+</AxForm>

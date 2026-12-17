@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+    <Name>FAZDeliveryAction</Name>
+    <SourceCode>
+        <Declaration><![CDATA[
+public final class FAZDeliveryAction
+{
+}
+]]></Declaration>
+        <Methods>
+            <Method>
+                <Name>main</Name>
+                <Source><![CDATA[
+public static void main(Args _args)
+{
+    FAZDeliveryCase snapshot;
+    Dialog dlg;
+    DialogField note;
+    DialogField promise;
+    boolean closing = _args.menuItemName() == menuItemActionStr(FAZDeliveryClose);
+    if (_args.dataset() != tableNum(FAZDeliveryCase) || !_args.record())
+    {
+        throw error("@FAZ:InvalidAction");
+    }
+    snapshot = _args.record();
+    dlg = new Dialog(closing ? "@FAZ:Close" : "@FAZ:Follow");
+    note = dlg.addField(extendedTypeStr(FAZDeliveryNote));
+    if (!closing)
+    {
+        promise = dlg.addFieldValue(extendedTypeStr(TransDate), snapshot.PromiseDate, "@FAZ:PromiseDate");
+    }
+    if (dlg.run())
+    {
+        TransDate value;
+        if (!closing)
+        {
+            value = promise.value();
+        }
+        FAZDeliveryService::followUp(snapshot, note.value(), value, closing);
+        if (snapshot.isFormDataSource())
+        {
+            FormDataSource ds = snapshot.dataSource();
+            ds.research(true);
+        }
+    }
+}
+]]></Source>
+            </Method>
+        </Methods>
+    </SourceCode>
+</AxClass>

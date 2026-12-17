@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxSecurityRole xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+    <Name>FAZDeliveryOfficer</Name>
+    <Label>@FAZ:Office</Label>
+    <DirectAccessPermissions/>
+    <Duties>
+        <AxSecurityDutyReference>
+            <Name>FAZDeliveryOfficerDuty</Name>
+        </AxSecurityDutyReference>
+    </Duties>
+    <Privileges/>
+    <SubRoles/>
+</AxSecurityRole>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxForm xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="Microsoft.Dynamics.AX.Metadata.V6">
+    <Name>FAZDeliveryPolicy</Name>
+    <SourceCode>
+        <Methods xmlns="">
+            <Method>
+                <Name>classDeclaration</Name>
+                <Source><![CDATA[
+[Form]
+public class FAZDeliveryPolicy extends FormRun
+{
+}
+]]></Source>
+            </Method>
+        </Methods>
+        <DataSources xmlns=""/>
+        <DataControls xmlns=""/>
+        <Members xmlns=""/>
+    </SourceCode>
+    
+
+    <DataSources>
+        <AxFormDataSource xmlns="">
+            <Name>FAZDeliveryPolicy</Name>
+            <Table>FAZDeliveryPolicy</Table>
+            <Fields>
+                <AxFormDataSourceField>
+                    <DataField>PolicyId</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>MediumDays</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>HighDays</DataField>
+                </AxFormDataSourceField>
+                <AxFormDataSourceField>
+                    <DataField>CriticalDays</DataField>
+                </AxFormDataSourceField>
+            </Fields>
+            <ReferencedDataSources/>
+            <AllowDelete>No</AllowDelete>
+            <InsertIfEmpty>No</InsertIfEmpty>
+            <DataSourceLinks/>
+            <DerivedDataSources/>
+        </AxFormDataSource>
+    </DataSources>
+    
+
+    <Design>
+        <Caption xmlns="">@FAZ:Policy</Caption>
+        <Controls xmlns="">
+            <AxFormControl i:type="AxFormGridControl">
+                <Name>DeliveryGrid</Name>
+                <HeightMode>SizeToAvailable</HeightMode>
+                <Type>Grid</Type>
+                <FormControlExtension i:nil="true"/>
+                <Controls>
+                    <AxFormControl i:type="AxFormStringControl">
+                        <Name>FAZDeliveryPolicy_PolicyId</Name>
+                        <AllowEdit>No</AllowEdit>
+                        <Type>String</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>PolicyId</DataField>
+                        <DataSource>FAZDeliveryPolicy</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormIntegerControl">
+                        <Name>FAZDeliveryPolicy_MediumDays</Name>
+                        <Type>Integer</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>MediumDays</DataField>
+                        <DataSource>FAZDeliveryPolicy</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormIntegerControl">
+                        <Name>FAZDeliveryPolicy_HighDays</Name>
+                        <Type>Integer</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>HighDays</DataField>
+                        <DataSource>FAZDeliveryPolicy</DataSource>
+                    </AxFormControl>
+                    <AxFormControl i:type="AxFormIntegerControl">
+                        <Name>FAZDeliveryPolicy_CriticalDays</Name>
+                        <Type>Integer</Type>
+                        <FormControlExtension i:nil="true"/>
+                        <DataField>CriticalDays</DataField>
+                        <DataSource>FAZDeliveryPolicy</DataSource>
+                    </AxFormControl>
+                </Controls>
+                <DataSource>FAZDeliveryPolicy</DataSource>
+            </AxFormControl>
+        </Controls>
+    </Design>
+    <Parts/>
+</AxForm>
