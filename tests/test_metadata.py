@@ -114,3 +114,50 @@ class SourceTests(unittest.TestCase):
                     else:
                         members = self.objects["AxClass", name].findall(".//Method/Name")
                     self.assertIn(value, [m.text for m in members])
+
+    def test_serialized_element_order(self):
+        """F&O metadata files list these elements in a fixed order. A misplaced one can be ignored on load."""
+        order = {
+            "AxTable": ["Name", "SourceCode", "Label", "SubscriberAccessLevel", "CreatedBy", "CreatedDateTime",
+                        "TableType", "DeleteActions", "FieldGroups", "Fields", "FullTextIndexes", "Indexes",
+                        "Mappings", "Relations", "StateMachines"],
+            "AxDataEntityView": ["Name", "SourceCode", "Label", "SubscriberAccessLevel", "EntityCategory", "IsPublic",
+                                 "IsReadOnly", "PrimaryCompanyContext", "PrimaryKey", "PublicCollectionName",
+                                 "PublicEntityName", "DeleteActions", "FieldGroups", "Fields", "Keys", "Mappings",
+                                 "Ranges", "Relations", "StateMachines", "ViewMetadata"],
+            "Grant": ["Correct", "Create", "Delete", "Read", "Update"],
+        }
+        for path, root in self.docs.items():
+            for e in root.iter():
+                if e.tag in order:
+                    tags = [c.tag for c in e]
+                    self.assertEqual(tags, [t for t in order[e.tag] if t in tags], path.name)
+
+    def test_menu_buttons_and_extension_parent(self):
+        kind = "{http://www.w3.org/2001/XMLSchema-instance}type"
+        found = 0
+        for path, root in self.docs.items():
+            for e in root.iter():
+                if e.tag in {"AxFormControl", "FormControl"} and e.find("MenuItemName") is not None:
+                    found += 1
+                    self.assertEqual(e.get(kind), "AxFormMenuFunctionButtonControl", path.name)
+                    self.assertEqual(e.findtext("Type"), "MenuFunctionButton", path.name)
+        self.assertEqual(found, 4)
+        ext = self.objects["AxFormExtension", "PurchTable.FAZDeliveryManagement"]
+        # Action pane tabs that published PurchTable extensions already use as a button group parent.
+        self.assertIn(ext.findtext(".//AxFormExtensionControl/Parent"), {"General", "Manage", "PurchOrder"})
+
+    def test_entity_leaves_company_to_the_platform(self):
+        entity = self.objects["AxDataEntityView", "FAZDeliveryCaseEntity"]
+        self.assertEqual(entity.findtext("PrimaryCompanyContext"), "DataAreaId")
+        self.assertNotIn("DataAreaId", [f.findtext("Name") for f in entity.find("Fields")])
+
+    def test_retry_and_deleted_lines(self):
+        def source(cls, method):
+            return next(m.findtext("Source") for m in self.objects["AxClass", cls].iter("Method")
+                        if m.findtext("Name") == method)
+        evaluate = source("FAZDeliveryService", "evaluate")
+        # Locals survive X++ retry, so a stale note would log a second detection event.
+        self.assertRegex(evaluate, r"try\s*\{\s*ttsbegin;\s*note = '';")
+        for text in (evaluate, source("FAZDeliveryBatchService", "runScan")):
+            self.assertIn("line.IsDeleted == NoYes::No", text)
