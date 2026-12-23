@@ -45,8 +45,9 @@ public static void evaluate(RefRecId _lineId, TransDate _asOf, FAZDeliveryPolicy
     try
     {
         ttsbegin;
+        note = '';
         select firstOnly forUpdate delivery where delivery.SourceLine == _lineId;
-        select firstOnly line where line.RecId == _lineId
+        select firstOnly line where line.RecId == _lineId && line.IsDeleted == NoYes::No
             exists join header where header.PurchId == line.PurchId
                 && header.PurchaseType == PurchaseType::Purch;
         due = FAZDeliveryRules::dueDate(line.ConfirmedDlv, line.DeliveryDate);

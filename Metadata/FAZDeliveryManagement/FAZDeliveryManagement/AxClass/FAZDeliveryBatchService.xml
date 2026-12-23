@@ -58,6 +58,7 @@ public void runScan()
 
     while select RecId from line
         where line.PurchStatus == PurchStatus::Backorder && line.RemainPurchPhysical > 0
+            && line.IsDeleted == NoYes::No
             && ((line.ConfirmedDlv != dateNull() && line.ConfirmedDlv < asOf)
              || (line.ConfirmedDlv == dateNull() && line.DeliveryDate != dateNull() && line.DeliveryDate < asOf))
         join PurchId from header where header.PurchId == line.PurchId && header.PurchaseType == PurchaseType::Purch
