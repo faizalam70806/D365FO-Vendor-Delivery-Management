@@ -2,7 +2,17 @@
 
 [![Offline checks](https://github.com/faizalam70806/D365FO-Vendor-Delivery-Management/actions/workflows/offline.yml/badge.svg)](https://github.com/faizalam70806/D365FO-Vendor-Delivery-Management/actions/workflows/offline.yml)
 
-A procurement team needs to know which open purchase lines are late, who contacted the supplier and which commitments were missed. This X++ extension tracks each overdue line through follow-up, escalation, receipt and review. It leaves purchase orders and inventory posting unchanged.
+An X++ extension that tracks each overdue purchase line through follow-up, escalation, receipt and review, so a procurement team knows what is late, who contacted the supplier and which commitments were missed.
+
+![Five late purchase lines ranked critical, high, medium and low, and one line going from New to In follow-up, Escalated, Resolved and Closed. Output of the offline simulation with synthetic orders](docs/late-lines.png)
+
+**Result:** all 22 offline checks pass, 10 for the rules and 12 for the consistency of the source. The X++ has not been compiled or run in Dynamics 365 yet.
+
+```sh
+python3 offline/demo.py
+```
+
+The extension leaves purchase orders and inventory posting unchanged.
 
 **Verification boundary** — This repository contains authored F&O model source and two Visual Studio projects. The badge covers XML consistency and an independent Python simulation. Microsoft compilation, database synchronization, deployment, SysTest and UI verification are pending. No installable binary is supplied.
 
@@ -48,7 +58,9 @@ The vendor account comes from the purchase line. The scan does not require a ven
 | Consistency | [Case service](Metadata/FAZDeliveryManagement/FAZDeliveryManagement/AxClass/FAZDeliveryService.xml) | Transactional history, bounded conflict retry and stale action rejection |
 | Procurement UI | [Forms](Metadata/FAZDeliveryManagement/FAZDeliveryManagement/AxForm) · [PO extension](Metadata/FAZDeliveryManagement/FAZDeliveryManagement/AxFormExtension) | Follow-up, escalation queue, history and setup |
 | Access | [Privileges](Metadata/FAZDeliveryManagement/FAZDeliveryManagement/AxSecurityPrivilege) | Officer, supervisor and separate export access |
+| Roles | [Officer](Metadata/FAZDeliveryManagement/FAZDeliveryManagement/AxSecurityRole/FAZDeliveryOfficer.xml) · [Supervisor](Metadata/FAZDeliveryManagement/FAZDeliveryManagement/AxSecurityRole/FAZDeliverySupervisor.xml) | The supervisor gets the officer duty and one of its own |
 | Reporting | [Report](Metadata/FAZDeliveryManagement/FAZDeliveryManagement/AxReport) · [Entity](Metadata/FAZDeliveryManagement/FAZDeliveryManagement/AxDataEntityView) | Vendor filter and company-scoped read model |
+| Report data | [SSRS data provider](Metadata/FAZDeliveryManagement/FAZDeliveryManagement/AxClass/FAZDeliveryReportDP.xml) | Fills a temporary table for the report, filtered by vendor |
 | Native tests | [SysTest class](Metadata/FAZDeliveryManagementTests/FAZDeliveryManagementTests/AxClass/FAZDeliveryRulesTest.xml) | Seven methods including a transactional lifecycle test |
 
 ## Run the demo

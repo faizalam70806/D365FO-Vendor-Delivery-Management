@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img">
+<title>Late purchase lines ranked by risk, from the offline simulation</title>
+<rect x="0" y="0" width="1200" height="520" rx="22" fill="#0B53CE"/>
+<text x="48" y="70" font-family="Inter" font-style="normal" font-weight="800" font-size="36" fill="#F9FBFF" text-anchor="start">Late purchase lines, ranked by risk</text>
+<text x="48" y="106" font-family="Inter" font-style="normal" font-weight="500" font-size="20" fill="#D5E3FB" text-anchor="start">Offline Python simulation for 18 December 2026, synthetic orders. The X++ has not been compiled yet.</text>
+<rect x="48" y="134" width="1104" height="43" rx="10" fill="#F9FBFF"/>
+<text x="68" y="163" font-family="Inter" font-style="normal" font-weight="700" font-size="20" fill="#101A3F" text-anchor="start">USMF  PO-51004 / 1</text>
+<text x="430" y="163" font-family="Inter" font-style="normal" font-weight="500" font-size="20" fill="#101A3F" text-anchor="start">80 ea open</text>
+<rect x="690" y="139" width="94.6758" height="33" rx="16.5" fill="#C5372C"/><text x="737.338" y="162.34" font-family="Inter" font-style="normal" font-weight="700" font-size="19" fill="#F9FBFF" text-anchor="middle">Critical</text>
+<text x="1132" y="163" font-family="Inter" font-style="normal" font-weight="600" font-size="20" fill="#101A3F" text-anchor="end">Escalated</text>
+<rect x="48" y="185" width="1104" height="43" rx="10" fill="#F9FBFF"/>
+<text x="68" y="214" font-family="Inter" font-style="normal" font-weight="700" font-size="20" fill="#101A3F" text-anchor="start">DEMF  PO-51001 / 2</text>
+<text x="430" y="214" font-family="Inter" font-style="normal" font-weight="500" font-size="20" fill="#101A3F" text-anchor="start">6 ea open</text>
+<rect x="690" y="190" width="94.6758" height="33" rx="16.5" fill="#C5372C"/><text x="737.338" y="213.34" font-family="Inter" font-style="normal" font-weight="700" font-size="19" fill="#F9FBFF" text-anchor="middle">Critical</text>
+<text x="1132" y="214" font-family="Inter" font-style="normal" font-weight="600" font-size="20" fill="#101A3F" text-anchor="end">Escalated</text>
+<rect x="48" y="236" width="1104" height="43" rx="10" fill="#F9FBFF"/>
+<text x="68" y="265" font-family="Inter" font-style="normal" font-weight="700" font-size="20" fill="#101A3F" text-anchor="start">USMF  PO-51001 / 2</text>
+<text x="430" y="265" font-family="Inter" font-style="normal" font-weight="500" font-size="20" fill="#101A3F" text-anchor="start">60 ea open</text>
+<rect x="690" y="241" width="71.1758" height="33" rx="16.5" fill="#E9BA36"/><text x="725.588" y="264.34" font-family="Inter" font-style="normal" font-weight="700" font-size="19" fill="#101A3F" text-anchor="middle">High</text>
+<text x="1132" y="265" font-family="Inter" font-style="normal" font-weight="600" font-size="20" fill="#101A3F" text-anchor="end">New</text>
+<rect x="48" y="287" width="1104" height="43" rx="10" fill="#F9FBFF"/>
+<text x="68" y="316" font-family="Inter" font-style="normal" font-weight="700" font-size="20" fill="#101A3F" text-anchor="start">USMF  PO-51006 / 1</text>
+<text x="430" y="316" font-family="Inter" font-style="normal" font-weight="500" font-size="20" fill="#101A3F" text-anchor="start">0.25 kg open</text>
+<rect x="690" y="292" width="103.316" height="33" rx="16.5" fill="#F6E3B0"/><text x="741.658" y="315.34" font-family="Inter" font-style="normal" font-weight="700" font-size="19" fill="#101A3F" text-anchor="middle">Medium</text>
+<text x="1132" y="316" font-family="Inter" font-style="normal" font-weight="600" font-size="20" fill="#101A3F" text-anchor="end">New</text>
+<rect x="48" y="338" width="1104" height="43" rx="10" fill="#F9FBFF"/>
+<text x="68" y="367" font-family="Inter" font-style="normal" font-weight="700" font-size="20" fill="#101A3F" text-anchor="start">USMF  PO-51002 / 1</text>
+<text x="430" y="367" font-family="Inter" font-style="normal" font-weight="500" font-size="20" fill="#101A3F" text-anchor="start">50 kg open</text>
+<rect x="690" y="343" width="66.2891" height="33" rx="16.5" fill="#D5E3FB"/><text x="723.145" y="366.34" font-family="Inter" font-style="normal" font-weight="700" font-size="19" fill="#101A3F" text-anchor="middle">Low</text>
+<text x="1132" y="367" font-family="Inter" font-style="normal" font-weight="600" font-size="20" fill="#101A3F" text-anchor="end">New</text>
+<path d="M330 438L734.5 438" stroke="#F9FBFF" stroke-width="6" fill="none"/>
+<path d="M764.5 438L1125 438" stroke="#98B9F2" stroke-width="6" fill="none" stroke-dasharray="3 15" stroke-linecap="round"/>
+<circle cx="330" cy="438" r="13" fill="#F9FBFF"/>
+<text x="317" y="482" font-family="Inter" font-style="normal" font-weight="600" font-size="20" fill="#D5E3FB" text-anchor="start">New</text>
+<circle cx="532.25" cy="438" r="13" fill="#F9FBFF"/>
+<text x="532.25" y="482" font-family="Inter" font-style="normal" font-weight="600" font-size="20" fill="#D5E3FB" text-anchor="middle">InFollowUp</text>
+<circle cx="734.5" cy="438" r="18" fill="#E9BA36"/>
+<text x="734.5" y="482" font-family="Inter" font-style="normal" font-weight="700" font-size="20" fill="#E9BA36" text-anchor="middle">Escalated</text>
+<circle cx="936.75" cy="438" r="11" fill="#0B53CE" stroke="#F9FBFF" stroke-width="6"/>
+<text x="936.75" y="482" font-family="Inter" font-style="normal" font-weight="600" font-size="20" fill="#D5E3FB" text-anchor="middle">Resolved</text>
+<circle cx="1139" cy="438" r="11" fill="#0B53CE" stroke="#F9FBFF" stroke-width="6"/>
+<text x="1152" y="482" font-family="Inter" font-style="normal" font-weight="600" font-size="20" fill="#D5E3FB" text-anchor="end">Closed</text>
+<text x="48" y="434" font-family="Inter" font-style="normal" font-weight="700" font-size="22" fill="#F9FBFF" text-anchor="start">PO-51001 / 2</text>
+<text x="48" y="462" font-family="Inter" font-style="normal" font-weight="500" font-size="19" fill="#D5E3FB" text-anchor="start">one line, start to close</text>
+</svg>

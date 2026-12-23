@@ -1,0 +1,2 @@
+# GitHub does not know X++. Count the F&O metadata, which holds the X++ source, as XML.
+Metadata/**/*.xml linguist-detectable
