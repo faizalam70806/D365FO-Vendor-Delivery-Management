@@ -26,9 +26,9 @@
         <AxSecurityEntryPointReference>
             <Name>FAZDeliveryFollow</Name>
             <Grant>
+                <Create>Allow</Create>
                 <Read>Allow</Read>
                 <Update>Allow</Update>
-                <Create>Allow</Create>
             </Grant>
             <ObjectName>FAZDeliveryFollow</ObjectName>
             <ObjectType>MenuItemAction</ObjectType>

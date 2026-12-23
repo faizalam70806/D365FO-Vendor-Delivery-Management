@@ -20,8 +20,8 @@ public class FAZDeliveryCaseEntity extends common
     <IsReadOnly>Yes</IsReadOnly>
     
 
-    <PrimaryKey>EntityKey</PrimaryKey>
     <PrimaryCompanyContext>DataAreaId</PrimaryCompanyContext>
+    <PrimaryKey>EntityKey</PrimaryKey>
     
 
     <PublicCollectionName>FAZDeliveryCases</PublicCollectionName>
@@ -94,11 +94,6 @@ public class FAZDeliveryCaseEntity extends common
         <AxDataEntityViewField i:type="AxDataEntityViewMappedField">
             <Name>LastEvaluated</Name>
             <DataField>LastEvaluated</DataField>
-            <DataSource>FAZDeliveryCase</DataSource>
-        </AxDataEntityViewField>
-        <AxDataEntityViewField i:type="AxDataEntityViewMappedField">
-            <Name>DataAreaId</Name>
-            <DataField>DataAreaId</DataField>
             <DataSource>FAZDeliveryCase</DataSource>
         </AxDataEntityViewField>
     </Fields>

@@ -34,12 +34,12 @@ public boolean validateWrite()
             </Method>
         </Methods>
     </SourceCode>
+    <Label>@FAZ:FAZDeliveryPolicy</Label>
     <SubscriberAccessLevel>
         <Read>Allow</Read>
     </SubscriberAccessLevel>
     <CreatedBy>Yes</CreatedBy>
     <CreatedDateTime>Yes</CreatedDateTime>
-    <Label>@FAZ:FAZDeliveryPolicy</Label>
     <DeleteActions/>
     <FieldGroups>
         <AxTableFieldGroup>

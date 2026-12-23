@@ -113,25 +113,25 @@ public void init()
                         <Type>ButtonGroup</Type>
                         <FormControlExtension i:nil="true"/>
                         <Controls>
-                            <AxFormControl i:type="AxFormMenuItemButtonControl">
+                            <AxFormControl i:type="AxFormMenuFunctionButtonControl">
                                 <Name>FAZDeliveryFollow</Name>
-                                <Type>MenuItemButton</Type>
+                                <Type>MenuFunctionButton</Type>
                                 <FormControlExtension i:nil="true"/>
                                 <DataSource>FAZDeliveryCase</DataSource>
                                 <MenuItemName>FAZDeliveryFollow</MenuItemName>
                                 <MenuItemType>Action</MenuItemType>
                             </AxFormControl>
-                            <AxFormControl i:type="AxFormMenuItemButtonControl">
+                            <AxFormControl i:type="AxFormMenuFunctionButtonControl">
                                 <Name>FAZDeliveryHistory</Name>
-                                <Type>MenuItemButton</Type>
+                                <Type>MenuFunctionButton</Type>
                                 <FormControlExtension i:nil="true"/>
                                 <DataSource>FAZDeliveryCase</DataSource>
                                 <MenuItemName>FAZDeliveryHistory</MenuItemName>
                                 <MenuItemType>Display</MenuItemType>
                             </AxFormControl>
-                            <AxFormControl i:type="AxFormMenuItemButtonControl">
+                            <AxFormControl i:type="AxFormMenuFunctionButtonControl">
                                 <Name>FAZDeliveryClose</Name>
-                                <Type>MenuItemButton</Type>
+                                <Type>MenuFunctionButton</Type>
                                 <FormControlExtension i:nil="true"/>
                                 <DataSource>FAZDeliveryCase</DataSource>
                                 <MenuItemName>FAZDeliveryClose</MenuItemName>

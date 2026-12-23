@@ -9,10 +9,10 @@ public class FAZDeliveryReportTmp extends common
 ]]></Declaration>
         <Methods/>
     </SourceCode>
+    <Label>@FAZ:FAZDeliveryReportTmp</Label>
     <SubscriberAccessLevel>
         <Read>Allow</Read>
     </SubscriberAccessLevel>
-    <Label>@FAZ:FAZDeliveryReportTmp</Label>
     <TableType>TempDB</TableType>
     <DeleteActions/>
     <FieldGroups>
@@ -60,7 +60,7 @@ public class FAZDeliveryReportTmp extends common
         </AxTableField>
         <AxTableField i:type="AxTableFieldString">
             <Name>Unit</Name>
-            <ExtendedDataType>UnitId</ExtendedDataType>
+            <ExtendedDataType>PurchUnit</ExtendedDataType>
             <Label>@FAZ:Unit</Label>
         </AxTableField>
         <AxTableField i:type="AxTableFieldInt">

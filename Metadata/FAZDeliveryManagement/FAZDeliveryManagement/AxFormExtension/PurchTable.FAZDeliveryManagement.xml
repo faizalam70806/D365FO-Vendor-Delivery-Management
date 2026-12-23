@@ -10,9 +10,9 @@
                 <Type>ButtonGroup</Type>
                 <FormControlExtension i:nil="true"/>
                 <Controls>
-                    <AxFormControl i:type="AxFormMenuItemButtonControl">
+                    <AxFormControl i:type="AxFormMenuFunctionButtonControl">
                         <Name>FAZDeliveryCase</Name>
-                        <Type>MenuItemButton</Type>
+                        <Type>MenuFunctionButton</Type>
                         <FormControlExtension i:nil="true"/>
                         <DataSource>PurchTable</DataSource>
                         <MenuItemName>FAZDeliveryCase</MenuItemName>
@@ -21,7 +21,7 @@
                 </Controls>
                 <Caption>@FAZ:Worklist</Caption>
             </FormControl>
-            <Parent>ActionPane</Parent>
+            <Parent>General</Parent>
         </AxFormExtensionControl>
     </Controls>
     <DataSourceModifications/>

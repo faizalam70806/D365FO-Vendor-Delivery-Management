@@ -9,12 +9,12 @@ public class FAZDeliveryCase extends common
 ]]></Declaration>
         <Methods/>
     </SourceCode>
+    <Label>@FAZ:FAZDeliveryCase</Label>
     <SubscriberAccessLevel>
         <Read>Allow</Read>
     </SubscriberAccessLevel>
     <CreatedBy>Yes</CreatedBy>
     <CreatedDateTime>Yes</CreatedDateTime>
-    <Label>@FAZ:FAZDeliveryCase</Label>
     <DeleteActions/>
     <FieldGroups>
         <AxTableFieldGroup>
@@ -71,7 +71,7 @@ public class FAZDeliveryCase extends common
         </AxTableField>
         <AxTableField i:type="AxTableFieldString">
             <Name>Unit</Name>
-            <ExtendedDataType>UnitId</ExtendedDataType>
+            <ExtendedDataType>PurchUnit</ExtendedDataType>
             <Label>@FAZ:Unit</Label>
         </AxTableField>
         <AxTableField i:type="AxTableFieldDate">

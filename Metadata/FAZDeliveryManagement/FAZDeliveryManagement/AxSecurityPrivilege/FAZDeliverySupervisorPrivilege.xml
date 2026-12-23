@@ -17,9 +17,9 @@
         <AxSecurityEntryPointReference>
             <Name>FAZDeliveryPolicy</Name>
             <Grant>
+                <Create>Allow</Create>
                 <Read>Allow</Read>
                 <Update>Allow</Update>
-                <Create>Allow</Create>
             </Grant>
             <ObjectName>FAZDeliveryPolicy</ObjectName>
             <ObjectType>MenuItemDisplay</ObjectType>
@@ -28,9 +28,9 @@
         <AxSecurityEntryPointReference>
             <Name>FAZDeliveryController</Name>
             <Grant>
+                <Create>Allow</Create>
                 <Read>Allow</Read>
                 <Update>Allow</Update>
-                <Create>Allow</Create>
             </Grant>
             <ObjectName>FAZDeliveryController</ObjectName>
             <ObjectType>MenuItemAction</ObjectType>
@@ -39,9 +39,9 @@
         <AxSecurityEntryPointReference>
             <Name>FAZDeliveryClose</Name>
             <Grant>
+                <Create>Allow</Create>
                 <Read>Allow</Read>
                 <Update>Allow</Update>
-                <Create>Allow</Create>
             </Grant>
             <ObjectName>FAZDeliveryClose</ObjectName>
             <ObjectType>MenuItemAction</ObjectType>
