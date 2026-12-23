@@ -37,14 +37,14 @@ RecId is an internal identifier for one environment. External consumers should r
 
 1. Capture the session date once and load the company policy. Reject nonpositive or unordered cutoffs.
 2. Revisit existing active cases, including those whose source has vanished. A query limited to overdue lines would miss completed receipts.
-3. Discover open standard purchase orders with positive RemainPurchPhysical. ConfirmedDlv takes precedence over DeliveryDate. Missing, current and future dates do not create cases.
+3. Discover open standard purchase orders with positive RemainPurchPhysical. Skip lines flagged IsDeleted, which can remain in the table after a user deletes them. ConfirmedDlv takes precedence over DeliveryDate. Missing, current and future dates do not create cases.
 4. Re-read each source in its own transaction. Set low for days 1–3, medium for 4–7, high for 8–14 and critical from 15 under defaults. A promise expires the day after its date.
 5. Update a single case. Reopening clears owner and promise, preserving history. Deletion, cancellation, revised dates and full receipts can all resolve a case. Resolution is evidence of ineligibility, not proof of receipt. A resolved row retains its last risk for reference.
 6. Repeated identical scans add no history. A new day refreshes age, while quantity, due date, severity and escalation changes generate events. User actions require a note and compare the selected RecVersion with the current row.
 
 ## Failure handling and scale
 
-- A unique index protects first creation. Duplicate-key and update-conflict retries are bounded to three retries when outside an enclosing transaction. Database enforcement remains unverified until synchronization.
+- A unique index protects first creation. Duplicate-key and update-conflict retries are bounded to three retries when outside an enclosing transaction. Each retry clears the pending event note, so a lost race does not log a second detection. Database enforcement remains unverified until synchronization.
 - Ordinary X++ errors identify the source line and cause a failed run after processing other lines. Other exceptions can terminate the scan earlier. Already committed lines survive. Correct the cause and rerun.
 - A receipt may occur between discovery and persistence. This is a periodic snapshot. The next run reconciles changes. Avoid overlapping schedules and monitor duration, lock contention and query plans before increasing volume.
 - Purchase-line detail schedules, deleted records, split lines and replacement lines require business review. A recreated line with a different RecId starts a separate case. Historical records do not follow a database migration automatically.

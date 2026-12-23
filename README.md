@@ -73,6 +73,7 @@ The simulator does not read X++ or emulate transactions, authorization or the F&
 - [Metadata](Metadata) holds the application and test packages, model descriptors, labels and X++ source inside XML.
 - [Projects](Projects) contains VS 2022 project manifests. Use matching Microsoft tools to build the models.
 - [offline](offline) contains the independent example. [tests](tests) checks the example and source consistency.
+- [Evidence template](docs/EVIDENCE_TEMPLATE.md) records native test results once an environment is available.
 - [Technical notes](docs/DESIGN.md) explain trade-offs, operational limits and interview questions.
 
 ## Scope

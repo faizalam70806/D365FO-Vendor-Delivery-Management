@@ -3,7 +3,8 @@
 | Check | Status | Meaning |
 |---|---|---|
 | Python rule scenarios | 10 passed locally | Separate reference model with synthetic fixtures |
-| Source consistency | 8 passed locally | XML identities, project membership, labels, indexes and custom references, navigation, form and entity fields, embedded report XML and X++ references |
+| Source consistency | 12 passed locally | XML identities, project membership, labels, indexes and custom references, navigation, form and entity fields, embedded report XML, X++ references, element order, menu button types, retry state and deleted-line filter |
+| Metadata structure review | Done by reading, not by loading | Compared with about 500 metadata files from public F&O repositories. This is not a build. |
 | GitHub-hosted checks | [Live run history](https://github.com/faizalam70806/D365FO-Vendor-Delivery-Management/actions/workflows/offline.yml) | Same offline commands on Linux |
 | Metadata deserialization, best practice checks and X++ compiler | Pending | Requires matching Microsoft development tools |
 | Database sync, package and report deployment | Pending | Requires authorized environment |
@@ -11,6 +12,21 @@
 | Procurement, roles, concurrency, reporting and API | Pending | Requires sandbox users and data |
 
 Run the commands in the [README](README.md#run-the-demo) to reproduce the offline results. XML parsing cannot verify the F&O metadata schema, validate every standard reference, resolve X++ types or guarantee that the Visual Studio designers load these objects. Hosted compilation also has [runtime limitations](https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-tools/hosted-build-automation).
+
+## Confirm first in Visual Studio
+
+A source review could not settle these points without the Microsoft tools. None is known to be broken.
+
+| Where | Why it is uncertain | What to check |
+|---|---|---|
+| AxFormExtension/PurchTable | The button group is placed under the General action pane tab, a name taken from published extensions | The extension opens without a missing-parent error and the button appears on the purchase order |
+| Both model descriptors | PurchLine and PurchTable may need packages that are not referenced yet | If the compiler names an unreferenced module, such as SourceDocumentation, SourceDocumentationTypes, UnitOfMeasure or Dimensions, add it in Model Management |
+| FAZDeliveryRulesTest, testResolutionClosureAndAudit | Microsoft documents explicit ttsbegin and ttsabort for LegacyRollback, while the default is AutoRollback. The test also relies on RecVersion being set right after insert | The method passes and leaves no row. If it reports a transaction level error, remove the explicit pair |
+| FAZDeliveryService, event notes | System notes are label literals saved to the history table | EventNote shows readable text, not a label ID. It is expected in the language of the scan user |
+| PurchLine.LineNumber | The standard field is a whole number and the case stores a real | No conversion error. The grid may show decimals |
+| FAZDeliveryCaseEntity | The key is a record ID | The entity builds and $metadata lists dataAreaId and SourceLine as keys |
+| PurchLine.IsDeleted | Lines flagged as deleted are treated as gone | Delete a line on a confirmed order under change management, rescan and confirm its case resolves |
+| Three custom forms | No form pattern is applied | Best practice warnings only. Apply Simple List if your team requires it |
 
 ## Native acceptance matrix
 
@@ -37,4 +53,4 @@ Every row below is **unexecuted**. First complete the [installation steps](docs/
 
 ## Evidence required before calling a release verified
 
-Record the commit SHA, environment type, app/platform versions, date, company, anonymized roles, build log, sync outcome, SysTest export and expected versus observed results by ID. Redact hosts, credentials and personal information. Capture the PO, batch log, worklist, event history and SSRS output for a short portfolio walkthrough. Report failures explicitly. Do not promote the simulator output as an F&O screenshot.
+Use the [evidence template](docs/EVIDENCE_TEMPLATE.md). Record the commit SHA, environment type, app/platform versions, date, company, anonymized roles, build log, sync outcome, SysTest export and expected versus observed results by ID. Redact hosts, credentials and personal information. Capture the PO, batch log, worklist, event history and SSRS output for a short portfolio walkthrough. Report failures explicitly. Do not promote the simulator output as an F&O screenshot.
